@@ -1,0 +1,13 @@
+{
+  "_help": "Owners see every page. Guests see the 'public' pages plus the pages listed under their email. Entries are 'sha256:<hash of the lowercase email>' (printf 'name@gmail.com' | shasum -a 256) so the real addresses are not visible. This only greys out menu items: Cloudflare Access does the real blocking, so keep its per-page rules in step with this file.",
+  "owners": [
+    "sha256:b5f45835160b65f41beaa9a8bfb6ef10fa365c6615faa03edcc0e6af04c672ca",
+    "sha256:5d719e8387189047029cbbcc57b76e742115525ed92bc451a8275848577cccab"
+  ],
+  "public": [
+    "index.html",
+    "our-families.html",
+    "a-little-note.html"
+  ],
+  "guests": {}
+}

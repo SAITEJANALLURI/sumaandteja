@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#fbf7f0">
+  <meta name="description" content="A little something, thoughtfully made for Suma.">
+  <title>Little Things | A little something</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="nav-wrap">
+    <a class="brand" href="index.html" data-i18n="brand">A little <span>something</span> ♡</a>
+    <div class="header-controls">
+      <button id="langToggle" class="lang-toggle" type="button" aria-label="Switch language">
+        <span class="lang-opt active" data-lang="en">EN</span>
+        <span class="lang-opt" data-lang="te">తెలుగు</span>
+      </button>
+      <button class="menu-toggle" type="button" aria-label="Toggle navigation">Menu</button>
+    </div>
+    <nav class="nav">
+      <a href="index.html" data-i18n="nav.home">Home</a>
+      <a href="our-story.html" data-i18n="nav.story">Our Story</a>
+      <a href="our-families.html" data-i18n="nav.families">Our Families</a>
+      <a href="little-things.html" data-i18n="nav.things">Little Things</a>
+      <a href="places.html" data-i18n="nav.places">Places</a>
+      <a href="dreams.html" data-i18n="nav.dreams">Dreams & Ideas</a>
+      <a href="a-little-note.html" data-i18n="nav.note">A Little Note</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="container reveal">
+      <div class="eyebrow" data-i18n="things.eyebrow">The details make it interesting</div>
+      <h1 data-i18n="things.title">A few little favourites.</h1>
+      <p class="lead" data-i18n="things.lead">Because getting to know someone is also about discovering the small things — especially the delicious ones.</p>
+
+      <div class="food-stage" aria-label="Suma and Teja cooking and sharing food together">
+        <div class="eyebrow" data-i18n="things.anim.title">Cooking & Sharing Together</div>
+        <div class="stick-frame" style="max-width:720px;margin:0 auto"><stick-scene scene="cook-together" play="view" style="width:100%;aspect-ratio:470/232"></stick-scene></div>
+
+        <div class="table-scene" style="margin-top:12px">
+          <div class="dish-card dish-sweet">
+            <div class="dish-label" data-i18n="things.anim.sweet">Suma's pick</div>
+          </div>
+          <div class="clink-badge">♡</div>
+          <div class="dish-card dish-veggie">
+            <div class="dish-label" data-i18n="things.anim.veggie">Fresh Veggie Bowl</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:.86rem;margin:8px 0 0" data-i18n="things.anim.sub">Each cooking up a favourite and sharing it with the other, together in one kitchen.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid">
+      <article class="card soft-rose"><div class="number" data-i18n="things.c1.num">FOOD FIRST</div><h3 data-i18n="things.c1.t">Always up for food</h3><p data-i18n="things.c1.p">Trying a new place, finding a hidden gem or debating what to order: food gives us plenty to explore.</p><div><span class="pill">Food adventures</span><span class="pill">New places</span></div></article>
+      <article class="card soft-sage"><div class="number" data-i18n="things.c2.num">TEJA'S SIDE</div><h3 data-i18n="things.c2.t">Give vegetables a chance</h3><p data-i18n="things.c2.p">A good veggie dish can be every bit as exciting as anything else on the menu.</p><div><span class="pill">Fresh flavours</span><span class="pill">Veggie favourites</span></div></article>
+      <article class="card soft-gold"><div class="number" data-i18n="things.c3.num">SOMETHING IN COMMON</div><h3 data-i18n="things.c3.t">Foodies and travellers</h3><p data-i18n="things.c3.p">From street food to faraway views, we both love discovering new places.</p><div><span class="pill">Travel</span><span class="pill">Local food</span></div></article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div>
+        <div class="eyebrow" data-i18n="things.split.eyebrow">A little compatibility test</div>
+        <h2 data-i18n="things.split.title">One table. Two menus. Plenty to share.</h2>
+        <p class="muted" data-i18n="things.split.p">The fun might be in ordering two different things and then sharing a little of everything. The official rule: no judging the other person's dessert choice.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="things.menu.title">Our imaginary food date</h3>
+        <p data-i18n="things.menu.s"><strong>Starter:</strong> Something new to try</p>
+        <p data-i18n="things.menu.m"><strong>Main:</strong> A delicious veggie option</p>
+        <p data-i18n="things.menu.d"><strong>Dessert:</strong> One to share</p>
+        <p class="muted" data-i18n="things.menu.sub">Sounds like a pretty good plan, doesn't it?</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <span data-i18n="footer.line1">THOUGHTFULLY MADE FOR SUMA <span>♡</span></span>
+  <strong data-i18n="footer.line2">DESIGNED BY TEJA</strong>
+</footer>
+<script src="script.js"></script>
+<script src="access.js" defer></script>
+<script src="stick.js" defer></script>
+<script src="scene-kit.js" defer></script>
+<script src="scene-cooking.js" defer></script>
+</body>
+</html>
