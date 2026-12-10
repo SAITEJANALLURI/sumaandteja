@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#fbf7f0">
-  <meta name="description" content="Where Suma comes from, how she grew up and the work she does.">
+  <meta name="description" content="Where Suma comes from, how she grew up, her natural Guava shampoos, and her joyful wedding & birthday celebrations.">
   <title>Suma's Story | A little something</title>
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -26,12 +26,157 @@
     }
     .hero h1 { letter-spacing: -.035em; }
     .hero .lead { max-width: 590px; }
+
+    /* Hero Editorial Split with Suma's Blended Real Portrait */
+    .suma-hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+      gap: clamp(22px, 4vw, 44px);
+      align-items: center;
+      text-align: left;
+      margin-bottom: 34px;
+    }
+    .suma-hero-copy .eyebrow { justify-content: flex-start; }
+    .suma-hero-copy .eyebrow:before { display: none; }
+    .suma-hero-copy .lead { margin: 0; }
+    .suma-hero-badges {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px;
+    }
+
+    /* Blended Portrait Frame */
+    .suma-portrait-card {
+      position: relative;
+      max-width: 370px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 12px;
+      border-radius: 26px;
+      background: rgba(255, 253, 249, .94);
+      border: 1px solid var(--line);
+      box-shadow: 0 24px 60px rgba(76, 52, 39, .14);
+    }
+    .suma-portrait-card:before {
+      content: "";
+      position: absolute;
+      inset: -8px;
+      border-radius: 32px;
+      border: 1px dashed rgba(198, 165, 107, .55);
+      pointer-events: none;
+    }
+    .suma-portrait-viewport {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #231924;
+    }
+    .suma-portrait-viewport img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    .suma-portrait-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(251, 247, 240, .06) 0%, rgba(43, 33, 28, 0) 58%, rgba(43, 33, 28, .62) 100%);
+      box-shadow: inset 0 0 28px rgba(251, 247, 240, .38);
+    }
+    .suma-portrait-caption {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(43, 33, 28, .78);
+      backdrop-filter: blur(8px);
+      color: #fffdf9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .suma-portrait-caption strong {
+      display: block;
+      font-family: 'Playfair Display', 'Noto Sans Telugu', serif;
+      font-size: .98rem;
+      font-weight: 500;
+      line-height: 1.25;
+    }
+    .suma-portrait-caption span {
+      display: block;
+      font-size: .68rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: #ebd39f;
+    }
+
     .video-frame {
-      margin: 34px auto 0; max-width: 860px; border-radius: 24px;
+      margin: 26px auto 0; max-width: 860px; border-radius: 24px;
       border: 7px solid rgba(255,253,249,.88); box-shadow: 0 24px 70px rgba(76,52,39,.14);
-      outline: 1px solid var(--line); background: #2b211c;
+      outline: 1px solid var(--line); background: #2b211c; overflow: hidden;
     }
     .video-frame video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; }
+
+    /* Hand-Drawn Animated Creations Film Canvas */
+    .animated-film-frame {
+      margin: 0 auto 32px;
+      max-width: 860px;
+      border-radius: 24px;
+      border: 7px solid rgba(255,253,249,.92);
+      box-shadow: 0 24px 70px rgba(76,52,39,.14);
+      outline: 1px solid var(--line);
+      background: #fbf7f0;
+      overflow: hidden;
+      touch-action: manipulation;
+    }
+    .animated-film-frame canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .film-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: #f6f0e4;
+      border-top: 1px solid var(--line);
+    }
+    .film-chapters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .mini-chip-btn {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: .75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: .2s ease;
+      font-family: inherit;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .mini-chip-btn:hover { border-color: var(--terra); }
+    .mini-chip-btn.active {
+      background: var(--terra);
+      border-color: var(--terra);
+      color: #fff;
+    }
 
     .suma-glance .section-head { margin-bottom: 28px; }
     .suma-glance .grid { gap: 14px; }
@@ -47,7 +192,7 @@
     .suma-glance .card h3 { margin-top: 8px; }
 
     .suma-article {
-      max-width: 790px; padding: clamp(24px, 5vw, 54px); border: 1px solid var(--line);
+      max-width: 840px; padding: clamp(24px, 5vw, 54px); border: 1px solid var(--line);
       border-radius: 28px; background: rgba(255,253,249,.76); box-shadow: var(--shadow);
       position: relative;
     }
@@ -67,7 +212,7 @@
       content: ""; position: absolute; left: 0; top: .18em; bottom: .18em; width: 3px;
       border-radius: 4px; background: var(--gold);
     }
-    .suma-dream-intro { text-align: center; max-width: 640px; margin: 0 auto 24px; }
+    .suma-dream-intro { text-align: center; max-width: 660px; margin: 0 auto 24px; }
     .suma-dreams { margin: 24px 0 0; gap: 18px; }
     .suma-dreams .card {
       min-width: 0; min-height: 100%; border-radius: 22px; padding: 27px;
@@ -79,6 +224,136 @@
     .suma-dreams .number:before { content: "✦"; color: var(--gold); font-size: 1rem; }
     .suma-dreams h3 { margin: 16px 0 8px; font-size: clamp(1.25rem, 2.4vw, 1.55rem); }
     .suma-dreams p { line-height: 1.8; color: #6f6259; }
+
+    /* Interactive Guava Shampoo & Event Celebrations Studio */
+    .atelier-panel {
+      margin-top: 28px;
+      padding: 24px;
+      border-radius: 24px;
+      background: #fbf7f0;
+      border: 1px solid var(--line);
+    }
+    .atelier-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .shampoo-lab-box {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 20px;
+      align-items: center;
+      padding: 20px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #edf0e9 0%, #f6eae5 100%);
+      border: 1px solid rgba(170, 182, 160, .5);
+      position: relative;
+      overflow: hidden;
+    }
+    .bottle-visual {
+      position: relative;
+      width: 112px;
+      height: 162px;
+      margin: 0 auto;
+      border-radius: 22px 22px 16px 16px;
+      background: linear-gradient(180deg, #5e6e54 0%, #3d4d36 62%, #92513f 100%);
+      color: #fffdf9;
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      box-shadow: 0 14px 28px rgba(64, 53, 47, .18);
+      animation: bottleFloat 4.2s ease-in-out infinite;
+    }
+    .bottle-visual:before {
+      content: "";
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 34px;
+      height: 10px;
+      border-radius: 6px 6px 0 0;
+      background: var(--gold);
+    }
+    .bubble-dot {
+      position: absolute;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: rgba(255, 253, 249, .82);
+      border: 1px solid rgba(185, 111, 89, .35);
+      pointer-events: none;
+      animation: bubbleRise 3.2s ease-in-out infinite;
+    }
+    @keyframes bottleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes bubbleRise {
+      0% { transform: translateY(10px) scale(.75); opacity: 0; }
+      35% { opacity: .85; }
+      100% { transform: translateY(-58px) scale(1.1); opacity: 0; }
+    }
+
+    /* Animated Weddings & Birthdays Stage */
+    .celebration-stage {
+      margin-top: 22px;
+      padding: 22px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, #f6eae5 0%, #f6f0e4 55%, #edf0e9 100%);
+      border: 1px solid rgba(198, 165, 107, .45);
+      position: relative;
+      overflow: hidden;
+    }
+    .petal-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .petal-piece {
+      position: absolute;
+      top: -12px;
+      width: 10px;
+      height: 7px;
+      border-radius: 999px;
+      opacity: .8;
+      animation: petalDrop linear infinite;
+    }
+    @keyframes petalDrop {
+      0% { transform: translateY(-12px) rotate(0deg); opacity: .9; }
+      100% { transform: translateY(270px) rotate(260deg); opacity: 0; }
+    }
+    .event-stage-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+      position: relative;
+      z-index: 1;
+    }
+    .event-stage-card {
+      background: rgba(255, 253, 249, .88);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 15px;
+    }
+    .event-stage-card h4 {
+      font-family: 'Playfair Display', 'Noto Sans Telugu', serif;
+      font-size: 1.04rem;
+      margin: 6px 0;
+      color: var(--terra-dark);
+    }
+    .event-stage-card p {
+      font-size: .84rem;
+      line-height: 1.6;
+      color: var(--muted);
+      margin: 0;
+    }
+
     .suma-dream-note {
       margin: 26px 0 0 !important; padding: 18px 22px; border-radius: 16px;
       background: #f6f0e4; border-left: 3px solid var(--gold); font-style: italic;
@@ -86,19 +361,48 @@
     .suma-closing { margin-top: 48px !important; padding-top: 25px; border-top: 1px solid var(--line); }
     .suma-signoff { text-align: center; color: var(--terra) !important; font-family: 'Playfair Display', serif; font-size: 1.35rem !important; }
 
+    /* Tablet & Mobile Responsive Breakpoints */
+    @media (max-width: 820px) {
+      .suma-hero-grid { grid-template-columns: 1fr; text-align: center; gap: 24px; }
+      .suma-hero-copy .eyebrow { justify-content: center; }
+      .suma-hero-copy .eyebrow:before { display: inline-block; }
+      .suma-hero-copy .lead { margin: 0 auto; }
+      .suma-hero-badges { justify-content: center; }
+      .suma-portrait-card { max-width: 310px; }
+      .shampoo-lab-box { grid-template-columns: 1fr; text-align: center; }
+      .event-stage-grid { grid-template-columns: 1fr; }
+    }
+
     @media (max-width: 760px) {
-      .hero { padding-top: 48px; }
-      .video-frame { margin-top: 24px; border-width: 4px; border-radius: 16px; }
-      .suma-article { padding: 25px 20px; border-radius: 21px; }
-      .suma-article:before { margin-bottom: 24px; }
-      .suma-article > h2 { margin-top: 32px; }
-      .suma-article > p { font-size: .98rem; line-height: 1.8; }
+      .hero { padding-top: 44px; }
+      .video-frame, .animated-film-frame { margin-top: 20px; border-width: 4px; border-radius: 16px; }
+      .film-toolbar { padding: 10px 12px; gap: 8px; }
+      .film-chapters { width: 100%; }
+      .mini-chip-btn { padding: 6px 10px; font-size: .72rem; }
+      .suma-article { padding: 22px 16px; border-radius: 21px; }
+      .suma-article:before { margin-bottom: 20px; }
+      .suma-article > h2 { margin-top: 30px; }
+      .suma-article > p { font-size: .96rem; line-height: 1.78; }
+      .atelier-panel { padding: 16px 14px; border-radius: 18px; }
+      .shampoo-lab-box { padding: 16px 14px; gap: 14px; }
+      .bottle-visual { width: 96px; height: 142px; padding: 12px 8px; }
+      .celebration-stage { padding: 16px 14px; }
       .suma-dreams { gap: 14px; }
-      .suma-dreams .card { padding: 23px 20px; }
+      .suma-dreams .card { padding: 21px 18px; }
       .suma-glance .card:hover, .suma-dreams .card:hover { transform: none; }
     }
+
+    @media (max-width: 480px) {
+      .suma-portrait-card { max-width: 272px; padding: 9px; border-radius: 20px; }
+      .suma-portrait-caption { left: 8px; right: 8px; bottom: 8px; padding: 8px 10px; }
+      .suma-portrait-caption strong { font-size: .88rem; }
+      .film-chapters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+      .film-chapters .mini-chip-btn { text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      #filmToggleBtn { width: 100%; text-align: center; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      .suma-glance .card, .suma-dreams .card { transition: none; }
+      .suma-glance .card, .suma-dreams .card, .bottle-visual, .bubble-dot, .petal-piece { transition: none; animation: none; }
     }
   </style>
 </head>
@@ -128,23 +432,69 @@
 <main>
   <section class="hero">
     <div class="container reveal">
-      <div class="eyebrow" data-i18n="suma.eyebrow">Where she comes from</div>
-      <h1 data-i18n="suma.title">Suma's story.</h1>
-      <p class="lead" data-i18n="suma.lead">The places and people that shaped her, in the order she lived them.</p>
+      <div class="suma-hero-grid">
+        <div class="suma-hero-copy">
+          <div class="eyebrow" data-i18n="suma.eyebrow">Where she comes from</div>
+          <h1 data-i18n="suma.title">Suma's story.</h1>
+          <p class="lead" data-i18n="suma.lead">The places and people that shaped her, in the order she lived them — along with her natural Guava shampoos and joyful wedding &amp; birthday celebrations.</p>
+          <div class="suma-hero-badges suma-language">
+            <span class="pill">
+              <span class="suma-en">Guava Natural Shampoos</span>
+              <span class="suma-te">సహజ జామ షాంపూలు</span>
+            </span>
+            <span class="pill">
+              <span class="suma-en">Weddings &amp; Birthdays</span>
+              <span class="suma-te">పెళ్లిళ్లు &amp; పుట్టినరోజు వేడుకలు</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Suma's Exact Real Portrait blended seamlessly into the warm editorial frame -->
+        <div class="suma-portrait-card">
+          <div class="suma-portrait-viewport">
+            <img
+              id="sumaExactPortrait"
+              src="IMG_6858.jpeg"
+              onerror="if(!this.dataset.triedAlt){this.dataset.triedAlt='1';this.src='273c51d5.jpeg';}"
+              alt="Suma portrait"
+            >
+            <div class="suma-portrait-vignette" aria-hidden="true"></div>
+            <div class="suma-portrait-caption suma-language">
+              <div>
+                <span>
+                  <span class="suma-en">A Little Portrait</span>
+                  <span class="suma-te">ఒక చిన్న చిత్రం</span>
+                </span>
+                <strong>
+                  <span class="suma-en">Suma • Guava Care &amp; Celebrations</span>
+                  <span class="suma-te">సుమ • జామ సంరక్షణ &amp; వేడుకలు</span>
+                </strong>
+              </div>
+              <span aria-hidden="true">♡</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chapter 1 Video: Where she comes from (Nellore -> IIIT Vadodara -> Healthcare Data Engineer) -->
       <figure class="video-frame" aria-label="Suma's story video">
         <video
+          id="sumaStoryVideo"
+          src="suma-story.mp4"
           controls
           autoplay
           muted
           loop
           playsinline
           webkit-playsinline
-          preload="metadata"
+          x5-playsinline
+          preload="auto"
           poster="suma-story-poster.jpg"
+          style="width:100%;display:block;border-radius:16px"
           aria-label="A short hand-drawn film of Suma's story: born and brought up in Nellore, schooling in Nellore, a bachelor's degree at IIIT Vadodara in Gujarat, and now a data engineer in healthcare."
         >
           <source src="suma-story.mp4" type="video/mp4">
-          Your browser does not support HTML video. Please try opening this page in an up-to-date browser.
+          Your browser does not support HTML video.
         </video>
       </figure>
     </div>
@@ -176,44 +526,124 @@
       <p data-i18n="suma.a3.p">After school she moved to Gujarat for her bachelor's degree at IIIT Vadodara. That's a long way from Nellore: a different state, different food, a different language on the signboards. Leaving home for college is a big step for anyone, and going that far takes a bit of courage. It also led her towards a career built on data.</p>
       <h2 data-i18n="suma.a4.h">Data, in healthcare</h2>
       <p data-i18n="suma.a4.p">Today Suma works as a data engineer at a healthcare company. In plain words: hospitals, clinics and labs produce a huge amount of information, and somebody has to make sure it arrives in the right place, in the right shape, and can be trusted. That somebody is a data engineer. It's quiet work that mostly goes unseen, but good decisions about people's health sit on top of it. I like that her job connects, in its own small way, to something she believes in: helping people.</p>
+
       <h2 class="suma-language">
         <span class="suma-en">Dreams she'd love to bring to life</span>
         <span class="suma-te">ఆమె నిజం చేయాలనుకునే కలలు</span>
       </h2>
       <p class="suma-language suma-dream-intro">
-        <span class="suma-en">Beyond her work in data, Suma has a creative side and a couple of ideas she hopes to explore someday. What I like about these dreams is that both begin with the same thought: making something thoughtful, useful and affordable for everyday people.</span>
-        <span class="suma-te">డేటా రంగంలో తన పనికి మించి, సుమలో ఒక సృజనాత్మక కోణం కూడా ఉంది. భవిష్యత్తులో ప్రయత్నించాలని ఆమెకు కొన్ని అందమైన ఆలోచనలు ఉన్నాయి. ఈ రెండు కలల్లో నాకు నచ్చేది ఒక్కటే — అందంగా, ఉపయోగకరంగా ఉండే వాటిని ప్రతి ఒక్కరికీ అందుబాటులో ఉండే ధరలో అందించాలనే ఆలోచన.</span>
+        <span class="suma-en">Beyond her work in data, Suma has a creative side and two heartfelt ideas she hopes to bring to life: crafting gentle, natural Guava-leaf shampoos and organizing joyful, affordable weddings, birthdays, and family celebrations.</span>
+        <span class="suma-te">డేటా రంగంలో తన పనికి మించి, సుమలో ఒక సృజనాత్మక కోణం కూడా ఉంది — సహజ జామ ఆకులతో మృదువైన షాంపూలను రూపొందించడం, అలాగే కుటుంబాలకు అందుబాటులో ఉండే బడ్జెట్‌లో పెళ్లిళ్లు, పుట్టినరోజులు మరియు వేడుకలను అందంగా నిర్వహించడం.</span>
       </p>
+
+      <!-- Chapter 2 Animated Film: Placed directly with her Guava Shampoo & Event Planning creations -->
+      <figure class="animated-film-frame" style="margin:0 auto 32px;touch-action:manipulation" aria-label="Animated story film of Suma creating Guava shampoos and organizing weddings and birthdays">
+        <canvas id="sumaDreamsFilm" width="960" height="540" style="cursor:pointer;width:100%;height:auto;display:block;touch-action:manipulation"></canvas>
+        <figcaption class="film-toolbar">
+          <div class="film-chapters" id="filmChapters">
+            <button type="button" class="mini-chip-btn active" data-film-scene="0">01 • Guava Shampoo Lab</button>
+            <button type="button" class="mini-chip-btn" data-film-scene="1">02 • Bottling Natural Care</button>
+            <button type="button" class="mini-chip-btn" data-film-scene="2">03 • Weddings &amp; Mandaps</button>
+            <button type="button" class="mini-chip-btn" data-film-scene="3">04 • Joyful Birthdays</button>
+          </div>
+          <button type="button" class="mini-chip-btn active" id="filmToggleBtn">❚❚ Pause</button>
+        </figcaption>
+      </figure>
+
       <div class="grid two suma-dreams">
         <article class="card soft-rose">
           <div class="number suma-language">
-            <span class="suma-en">A LITTLE CARE, MADE WITH THOUGHT</span>
-            <span class="suma-te">ప్రకృతి స్ఫూర్తితో జుట్టు సంరక్షణ</span>
+            <span class="suma-en">GUAVA BOTANICAL HAIR CARE</span>
+            <span class="suma-te">ప్రకృతి స్ఫూర్తితో జామ షాంపూలు</span>
           </div>
           <h3 class="suma-language">
-            <span class="suma-en">Naturally inspired shampoos</span>
-            <span class="suma-te">సహజ పదార్థాలతో షాంపూలు</span>
+            <span class="suma-en">Naturally inspired Guava shampoos</span>
+            <span class="suma-te">సహజ జామ ఆకులు &amp; పింక్ జామ షాంపూలు</span>
           </h3>
           <p class="suma-language">
-            <span class="suma-en">She'd love to explore creating her own range of gentle, naturally inspired shampoos — thoughtfully made, practical for everyday use and priced so more people can enjoy them.</span>
-            <span class="suma-te">మృదువైన, సహజ పదార్థాల స్ఫూర్తితో తన సొంత షాంపూల శ్రేణిని రూపొందించాలని ఆమెకు ఆసక్తి. రోజువారీ వినియోగానికి అనువుగా, నాణ్యతపై శ్రద్ధతో, ఎక్కువ మందికి అందుబాటులో ఉండే ధరలో వాటిని తయారు చేయాలన్నది ఆమె ఆలోచన.</span>
+            <span class="suma-en">Building on her love for pure botanical ingredients, she'd love to craft small-batch, sulfate-free shampoos infused with young Guava leaves, Pink Guava nectar, Hibiscus, and Reetha — gentle enough for everyday care and priced fairly for everyone.</span>
+            <span class="suma-te">తాజా జామ ఆకులు, పింక్ జామ సారం, మందార మరియు కుంకుడుకాయలతో మృదువైన, సల్ఫేట్-రహిత షాంపూల శ్రేణిని రూపొందించాలని ఆమెకు ఆసక్తి. రోజువారీ వినియోగానికి అనువుగా, ప్రతి ఒక్కరికీ అందుబాటులో ఉండే ధరలో వాటిని అందించాలన్నది ఆమె ఆలోచన.</span>
           </p>
         </article>
         <article class="card soft-sage">
           <div class="number suma-language">
-            <span class="suma-en">MEANINGFUL MOMENTS, WITHOUT THE BIG BILL</span>
-            <span class="suma-te">తక్కువ ఖర్చుతో అందమైన వేడుకలు</span>
+            <span class="suma-en">WEDDINGS, BIRTHDAYS &amp; MILESTONES</span>
+            <span class="suma-te">పెళ్లిళ్లు, పుట్టినరోజులు &amp; వేడుకలు</span>
           </div>
           <h3 class="suma-language">
-            <span class="suma-en">An affordable event-planning venture</span>
-            <span class="suma-te">బడ్జెట్‌కు సరిపోయే ఈవెంట్ మేనేజ్‌మెంట్</span>
+            <span class="suma-en">An affordable event-management venture</span>
+            <span class="suma-te">అందమైన &amp; బడ్జెట్-ఫ్రెండ్లీ ఈవెంట్ మేనేజ్‌మెంట్</span>
           </h3>
           <p class="suma-language">
-            <span class="suma-en">Another dream is to build a small event-management firm that helps families celebrate birthdays, intimate gatherings and special occasions beautifully — with thoughtful planning, creative touches and budgets that feel comfortable.</span>
-            <span class="suma-te">పుట్టినరోజులు, చిన్న కుటుంబ వేడుకలు, ప్రత్యేక సందర్భాలను అందంగా నిర్వహించే ఒక చిన్న ఈవెంట్ మేనేజ్‌మెంట్ సంస్థను ప్రారంభించాలన్నది ఆమె మరో కల. చక్కని ప్రణాళిక, సృజనాత్మక ఆలోచనలు, కుటుంబాలకు భారంగా అనిపించని బడ్జెట్ — ఇవే దాని ప్రత్యేకత కావాలని ఆమె కోరుకుంటుంది.</span>
+            <span class="suma-en">Another dream is to build a thoughtful event-management studio that brings weddings, Haldi &amp; Mehendi courtyards, joyful birthdays, and intimate family gatherings to life — with warm marigold styling, lively themes, and comfortable budgets.</span>
+            <span class="suma-te">పెళ్లిళ్లు, హల్దీ &amp; మెహందీ వేడుకలు, పుట్టినరోజులు మరియు కుటుంబ సందర్భాలను అందంగా నిర్వహించే ఈవెంట్ మేనేజ్‌మెంట్ సంస్థను ప్రారంభించాలన్నది ఆమె మరో కల. చక్కని ప్రణాళిక, సృజనాత్మక అలంకరణలు, కుటుంబాలకు భారంగా అనిపించని బడ్జెట్ — ఇవే దాని ప్రత్యేకత.</span>
           </p>
         </article>
       </div>
+
+      <!-- Interactive Guava Shampoo & Celebrations Atelier -->
+      <div class="atelier-panel">
+        <div class="atelier-tabs" id="shampooFormulaTabs">
+          <button type="button" class="mini-chip-btn active" data-formula="guava">Guava Leaf &amp; Pink Guava</button>
+          <button type="button" class="mini-chip-btn" data-formula="hibiscus">Hibiscus &amp; Reetha Silk</button>
+          <button type="button" class="mini-chip-btn" data-formula="aloe">Aloe &amp; Guava Scalp Dew</button>
+        </div>
+
+        <div class="shampoo-lab-box" id="shampooLabBox">
+          <span class="bubble-dot" style="left:16%;bottom:14%;animation-delay:0s"></span>
+          <span class="bubble-dot" style="left:28%;bottom:20%;animation-delay:.9s"></span>
+          <span class="bubble-dot" style="left:42%;bottom:12%;animation-delay:1.7s"></span>
+          <div class="bottle-visual">
+            <small style="letter-spacing:.12em;font-size:.62rem;opacity:.85">SUMA'S BOTANICALS</small>
+            <strong id="bottleLabel" style="font-family:'Playfair Display',serif;font-size:.9rem;line-height:1.25">Guava Leaf &amp; Pink Guava</strong>
+            <small id="bottlePh" style="font-size:.66rem;color:#ebd39f">pH 5.2 • Sulfate-Free</small>
+          </div>
+          <div>
+            <div class="eyebrow" id="formulaTag">FLAGSHIP GUAVA CREATION</div>
+            <h3 id="formulaTitle" style="margin:6px 0 8px">Guava Leaf &amp; Pink Guava Botanical Shampoo</h3>
+            <p id="formulaDesc" style="margin:0 0 10px;font-size:.93rem;color:#6f6259">Infused with antioxidant-rich young Guava leaves and Vitamin-C Pink Guava extract to strengthen roots, add natural bounce, and leave a fresh orchard aroma.</p>
+            <div id="formulaPills">
+              <span class="pill">Young Guava Leaf</span>
+              <span class="pill">Pink Guava Nectar</span>
+              <span class="pill">Cold-Pressed Hibiscus</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Animated Weddings & Birthdays Celebration Showcase -->
+        <div class="celebration-stage">
+          <div class="petal-layer" id="celebrationPetals" aria-hidden="true"></div>
+          <div style="position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px">
+            <div>
+              <div class="eyebrow">ANIMATED CELEBRATION STUDIO</div>
+              <h3 style="margin:4px 0 0">Weddings, Birthdays &amp; Family Milestones</h3>
+            </div>
+            <div class="atelier-tabs" style="margin-bottom:0" id="eventThemeTabs">
+              <button type="button" class="mini-chip-btn active" data-event-theme="weddings">Weddings &amp; Mandaps</button>
+              <button type="button" class="mini-chip-btn" data-event-theme="birthdays">Joyful Birthdays</button>
+            </div>
+          </div>
+
+          <div class="event-stage-grid" id="eventStageGrid">
+            <div class="event-stage-card">
+              <div class="number">01 / HALDI &amp; MEHENDI</div>
+              <h4>Marigold &amp; Guava-Leaf Courtyard</h4>
+              <p>Fresh marigold garlands, brass lamps, folk melodies, and warm sunlit seating for close family rituals.</p>
+            </div>
+            <div class="event-stage-card">
+              <div class="number">02 / SANGEET &amp; LIGHTS</div>
+              <h4>Fairy-Lit Evening Stage</h4>
+              <p>Choreographed family entrances, warm lantern canopies, and seamless audio-visual cues.</p>
+            </div>
+            <div class="event-stage-card">
+              <div class="number">03 / MUHURTHAM &amp; FEAST</div>
+              <h4>Graceful Hospitality</h4>
+              <p>Thoughtful guest flow, floral mandap styling, and keepsake botanical favors within a comfortable budget.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <p class="muted suma-language suma-dream-note">
         <span class="suma-en">Perhaps the best part is that neither dream is about making things extravagant. They are about making everyday care and life's celebrations a little more accessible. I hope she gets to explore both, in her own time and in her own way.</span>
         <span class="suma-te">ఈ రెండు కలల్లోనూ గొప్పగా ఖర్చు చేయడం ముఖ్యం కాదు; రోజువారీ సంరక్షణను, జీవితంలోని వేడుకలను మరింత మందికి అందుబాటులోకి తీసుకురావడమే అసలు ఉద్దేశం. తనకు నచ్చిన సమయంలో, తనదైన పద్ధతిలో ఈ రెండు ఆలోచనలను ఆమె నిజం చేసుకోవాలని కోరుకుంటున్నాను.</span>
@@ -231,5 +661,579 @@
 </footer>
 <script src="script.js"></script>
 <script src="access.js" defer></script>
+<script>
+  (function () {
+    // 1. Guava Shampoo Formula Switcher
+    const formulas = {
+      guava: {
+        tag: "FLAGSHIP GUAVA CREATION",
+        title: "Guava Leaf & Pink Guava Botanical Shampoo",
+        bottle: "Guava Leaf & Pink Guava",
+        ph: "pH 5.2 • Sulfate-Free",
+        desc: "Infused with antioxidant-rich young Guava leaves and Vitamin-C Pink Guava extract to strengthen roots, add natural bounce, and leave a fresh orchard aroma.",
+        pills: ["Young Guava Leaf", "Pink Guava Nectar", "Cold-Pressed Hibiscus"]
+      },
+      hibiscus: {
+        tag: "HERITAGE SILK WASH",
+        title: "Hibiscus & Reetha Heritage Shampoo",
+        bottle: "Hibiscus & Reetha Silk",
+        ph: "pH 5.1 • Creamy Lather",
+        desc: "Traditional soapberry foam paired with crimson hibiscus petals and shikakai pods for soft, detangled, glossy hair every day.",
+        pills: ["Wild Reetha", "Red Hibiscus Petals", "Shikakai Infusion"]
+      },
+      aloe: {
+        tag: "COOLING SCALP CARE",
+        title: "Aloe & Guava Leaf Scalp Dew",
+        bottle: "Aloe & Guava Scalp Dew",
+        ph: "pH 5.4 • Soothing Mist",
+        desc: "Fresh inner-leaf aloe vera gel blended with guava leaf bio-ferment and rosemary hydrosol to calm and refresh sensitive scalps.",
+        pills: ["Fresh Aloe Vera", "Guava Bio-Ferment", "Rosemary Hydrosol"]
+      }
+    };
+
+    document.querySelectorAll('#shampooFormulaTabs .mini-chip-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#shampooFormulaTabs .mini-chip-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const data = formulas[btn.dataset.formula] || formulas.guava;
+        document.getElementById('formulaTag').textContent = data.tag;
+        document.getElementById('formulaTitle').textContent = data.title;
+        document.getElementById('bottleLabel').textContent = data.bottle;
+        document.getElementById('bottlePh').textContent = data.ph;
+        document.getElementById('formulaDesc').textContent = data.desc;
+        document.getElementById('formulaPills').innerHTML = data.pills.map(p => `<span class="pill">${p}</span>`).join('');
+      });
+    });
+
+    // 2. Animated Weddings & Birthdays Showcase + Falling Petals/Confetti
+    const eventStages = {
+      weddings: [
+        { num: "01 / HALDI & MEHENDI", title: "Marigold & Guava-Leaf Courtyard", desc: "Fresh marigold garlands, brass lamps, folk melodies, and warm sunlit seating for close family rituals." },
+        { num: "02 / SANGEET & LIGHTS", title: "Fairy-Lit Evening Stage", desc: "Choreographed family entrances, warm lantern canopies, and seamless audio-visual cues." },
+        { num: "03 / MUHURTHAM & FEAST", title: "Graceful Hospitality", desc: "Thoughtful guest flow, floral mandap styling, and keepsake botanical favors within a comfortable budget." }
+      ],
+      birthdays: [
+        { num: "01 / WELCOME ARCH", title: "Illustrated Theme & Balloon Clouds", desc: "Custom pastel & marigold welcome arches, joyful photo corners, and refreshing welcome drinks." },
+        { num: "02 / LIVE GAMES & MUSIC", title: "Interactive Family Moments", desc: "Hosted trivia, kids wonder-zone activities, and lively music transitions that keep everyone smiling." },
+        { num: "03 / CAKE & RETURN GIFTS", title: "Sparkler Cake Finale", desc: "Synchronized sparkler candle reveal, sweet dessert table, and curated return gift boxes." }
+      ]
+    };
+
+    function spawnCelebrationParticles(mode) {
+      const layer = document.getElementById('celebrationPetals');
+      if (!layer) return;
+      const colors = mode === 'birthdays'
+        ? ['#b96f59', '#c6a56b', '#aab6a0', '#d97706']
+        : ['#b96f59', '#e11d48', '#f59e0b', '#c6a56b'];
+      layer.innerHTML = Array.from({ length: 14 }, (_, i) => {
+        const left = (i * 7.1 + 4) % 95;
+        const delay = (i * 0.32) % 2.4;
+        const dur = 3.2 + (i % 4) * 0.6;
+        const bg = colors[i % colors.length];
+        return `<span class="petal-piece" style="left:${left}%;background:${bg};animation-delay:${delay}s;animation-duration:${dur}s"></span>`;
+      }).join('');
+    }
+
+    spawnCelebrationParticles('weddings');
+
+    document.querySelectorAll('#eventThemeTabs .mini-chip-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#eventThemeTabs .mini-chip-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const mode = btn.dataset.eventTheme || 'weddings';
+        spawnCelebrationParticles(mode);
+        const list = eventStages[mode] || eventStages.weddings;
+        document.getElementById('eventStageGrid').innerHTML = list.map(item => `
+          <div class="event-stage-card">
+            <div class="number">${item.num}</div>
+            <h4>${item.title}</h4>
+            <p>${item.desc}</p>
+          </div>
+        `).join('');
+      });
+    });
+
+    // 3. Hand-Drawn Animated Film Canvas & MP4 Video Playback (Android & iOS Safari/Chrome safe)
+    function initMediaPlayback() {
+      const storyVideo = document.getElementById('sumaStoryVideo');
+      if (storyVideo) {
+        storyVideo.muted = true;
+        storyVideo.defaultMuted = true;
+        storyVideo.playsInline = true;
+        storyVideo.setAttribute('muted', '');
+        storyVideo.setAttribute('playsinline', '');
+        storyVideo.setAttribute('webkit-playsinline', '');
+        const forcePlay = () => {
+          if (storyVideo.paused) {
+            const p = storyVideo.play();
+            if (p && typeof p.catch === 'function') p.catch(() => {});
+          }
+        };
+        forcePlay();
+        storyVideo.addEventListener('loadedmetadata', forcePlay);
+        storyVideo.addEventListener('canplay', forcePlay);
+        ['touchstart', 'pointerdown', 'click', 'scroll'].forEach(evt => {
+          window.addEventListener(evt, forcePlay, { once: true, passive: true });
+        });
+        document.addEventListener('visibilitychange', () => {
+          if (!document.hidden) forcePlay();
+        });
+      }
+
+      const canvas = document.getElementById('sumaDreamsFilm');
+      if (!canvas || canvas.dataset.filmStarted === '1') return;
+      canvas.dataset.filmStarted = '1';
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      if (!ctx.roundRect) {
+        ctx.roundRect = function (x, y, w, h, r) {
+          const rad = typeof r === 'number' ? r : (Array.isArray(r) ? r[0] : 0);
+          this.moveTo(x + rad, y);
+          this.lineTo(x + w - rad, y);
+          this.quadraticCurveTo(x + w, y, x + w, y + rad);
+          this.lineTo(x + w, y + h - rad);
+          this.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+          this.lineTo(x + rad, y + h);
+          this.quadraticCurveTo(x, y + h, x, y + h - rad);
+          this.lineTo(x, y + rad);
+          this.quadraticCurveTo(x, y, x + rad, y);
+          this.closePath();
+          return this;
+        };
+      }
+
+      const SCENE_DUR = 5.5;
+      const TOTAL = 4;
+      let t = 0;
+      let playing = true;
+      let prev = Date.now();
+      let lastTouchTs = 0;
+
+      const sceneBtns = document.querySelectorAll('[data-film-scene]');
+      const toggleBtn = document.getElementById('filmToggleBtn');
+
+      function setPlayingState(next) {
+        playing = next;
+        prev = Date.now();
+        if (toggleBtn) toggleBtn.textContent = playing ? '❚❚ Pause' : '▶ Play';
+      }
+
+      function bindTap(el, fn) {
+        if (!el) return;
+        el.addEventListener('touchend', (e) => {
+          lastTouchTs = Date.now();
+          e.preventDefault();
+          fn();
+        }, { passive: false });
+        el.addEventListener('click', () => {
+          if (Date.now() - lastTouchTs < 450) return;
+          fn();
+        });
+      }
+
+      sceneBtns.forEach(btn => {
+        bindTap(btn, () => {
+          t = (Number(btn.dataset.filmScene) || 0) * SCENE_DUR + 0.05;
+          setPlayingState(true);
+        });
+      });
+      bindTap(toggleBtn, () => setPlayingState(!playing));
+      bindTap(canvas, () => setPlayingState(!playing));
+
+      function drawPaperScene(time) {
+        const W = canvas.width;
+        const H = canvas.height;
+        ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = '#fbf7f0';
+        ctx.fillRect(0, 0, W, H);
+
+        // Warm sun & clouds matching suma-story.mp4 aesthetic
+        ctx.fillStyle = '#ecd8a6';
+        ctx.beginPath();
+        ctx.arc(820, 82, 26, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#c6a56b';
+        ctx.lineWidth = 2;
+        for (let i = 0; i < 12; i++) {
+          const ang = (i / 12) * Math.PI * 2 + time * 0.25;
+          ctx.beginPath();
+          ctx.moveTo(820 + Math.cos(ang) * 33, 82 + Math.sin(ang) * 33);
+          ctx.lineTo(820 + Math.cos(ang) * 43, 82 + Math.sin(ang) * 43);
+          ctx.stroke();
+        }
+
+        // Rolling hills & ground hatch
+        ctx.fillStyle = '#edf0e9';
+        ctx.beginPath();
+        ctx.moveTo(0, 385);
+        ctx.quadraticCurveTo(260, 330, 520, 378);
+        ctx.quadraticCurveTo(760, 415, 960, 360);
+        ctx.lineTo(960, 540);
+        ctx.lineTo(0, 540);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = '#c9d1c0';
+        ctx.lineWidth = 1.5;
+        for (let gx = 20; gx < 950; gx += 28) {
+          ctx.beginPath();
+          ctx.moveTo(gx, 392);
+          ctx.lineTo(gx - 8, 414);
+          ctx.stroke();
+        }
+
+        // Top 4 progress dots
+        const activeIdx = Math.floor(time / SCENE_DUR);
+        for (let d = 0; d < TOTAL; d++) {
+          ctx.fillStyle = d === activeIdx ? '#b96f59' : '#dfd4c7';
+          ctx.beginPath();
+          ctx.arc(444 + d * 24, 34, d === activeIdx ? 5.5 : 4.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function drawSumaCharacter(x, y, time, armAngle) {
+        const bob = Math.sin(time * 4) * 2.5;
+        ctx.save();
+        ctx.translate(x, y + bob);
+
+        // Name tag bubble "Suma"
+        ctx.fillStyle = '#fffdf9';
+        ctx.strokeStyle = '#b96f59';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.roundRect(-34, -158, 68, 26, 13);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#40352f';
+        ctx.font = '600 13px "DM Sans", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Suma', 0, -141);
+
+        // Legs
+        ctx.strokeStyle = '#40352f';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(-8, -42); ctx.lineTo(-10, 0);
+        ctx.moveTo(8, -42); ctx.lineTo(10, 0);
+        ctx.stroke();
+
+        // Dress / Tunic in terracotta & indigo
+        ctx.fillStyle = '#b96f59';
+        ctx.strokeStyle = '#40352f';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(-18, -96);
+        ctx.lineTo(18, -96);
+        ctx.lineTo(24, -40);
+        ctx.lineTo(-24, -40);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Hair & Head
+        ctx.fillStyle = '#2b211c';
+        ctx.beginPath();
+        ctx.arc(0, -112, 18, Math.PI, 0);
+        ctx.lineTo(18, -96);
+        ctx.lineTo(-18, -96);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#e7b594';
+        ctx.strokeStyle = '#40352f';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(0, -111, 14, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Eyes & smile
+        ctx.fillStyle = '#2b211c';
+        ctx.beginPath();
+        ctx.arc(-5, -113, 1.7, 0, Math.PI * 2);
+        ctx.arc(5, -113, 1.7, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(0, -108, 5, 0.15 * Math.PI, 0.85 * Math.PI);
+        ctx.stroke();
+
+        // Animated Arm
+        ctx.strokeStyle = '#40352f';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(15, -88);
+        ctx.lineTo(15 + Math.cos(armAngle) * 28, -88 + Math.sin(armAngle) * 28);
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      function drawCaption(titleEn, titleTe, subEn, subTe) {
+        const isTe = document.documentElement.lang === 'te';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#40352f';
+        ctx.font = '600 30px "Playfair Display", "Noto Sans Telugu", serif';
+        ctx.fillText(isTe ? titleTe : titleEn, 480, 466);
+        ctx.fillStyle = '#b96f59';
+        ctx.font = '500 17px "DM Sans", "Noto Sans Telugu", sans-serif';
+        ctx.fillText(isTe ? subTe : subEn, 480, 498);
+      }
+
+      function drawChapter(idx, time) {
+        const localT = time % SCENE_DUR;
+        if (idx === 0) {
+          // Scene 1: Harvesting Guava leaves & stirring Guava Shampoo cauldron
+          // Guava tree on left
+          ctx.fillStyle = '#7c5841';
+          ctx.fillRect(148, 235, 18, 155);
+          ctx.fillStyle = '#6f8760';
+          ctx.beginPath();
+          ctx.arc(157, 210, 68, 0, Math.PI * 2);
+          ctx.fill();
+          // Pink guavas on tree
+          [[125, 215], [185, 195], [160, 238]].forEach(([gx, gy]) => {
+            ctx.fillStyle = '#e58e88';
+            ctx.beginPath();
+            ctx.arc(gx, gy, 10, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#5e6e54';
+            ctx.stroke();
+          });
+
+          drawSumaCharacter(360, 390, time, -0.3 + Math.sin(time * 6) * 0.35);
+
+          // Botanical mixing pot
+          ctx.fillStyle = '#92513f';
+          ctx.strokeStyle = '#40352f';
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.roundRect(415, 315, 120, 72, 18);
+          ctx.fill();
+          ctx.stroke();
+
+          // Rising Guava herbal bubbles
+          for (let b = 0; b < 6; b++) {
+            const by = 305 - ((time * 42 + b * 24) % 95);
+            const bx = 435 + b * 17 + Math.sin(time * 3 + b) * 5;
+            ctx.fillStyle = b % 2 === 0 ? '#d8e3cf' : '#f2c6c2';
+            ctx.beginPath();
+            ctx.arc(bx, by, 7, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Recipe card
+          ctx.fillStyle = '#fffdf9';
+          ctx.strokeStyle = '#c6a56b';
+          ctx.beginPath();
+          ctx.roundRect(610, 215, 220, 125, 14);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#5e6e54';
+          ctx.font = '700 14px "DM Sans", sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText('GUAVA SHAMPOO RECIPE', 630, 246);
+          ctx.fillStyle = '#6f6259';
+          ctx.font = '500 13px "DM Sans", sans-serif';
+          ctx.fillText('• Fresh Guava Leaves', 630, 274);
+          ctx.fillText('• Pink Guava Extract', 630, 297);
+          ctx.fillText('• Hibiscus & Reetha', 630, 320);
+
+          drawCaption(
+            'Crafting Natural Guava Shampoo',
+            'సహజ జామ షాంపూ తయారీ',
+            'Fresh guava leaves & pink guava nectar blended gently in small batches',
+            'తాజా జామ ఆకులు & పింక్ జామ సారంతో మృదువైన షాంపూ తయారీ'
+          );
+        } else if (idx === 1) {
+          // Scene 2: Bottling & Sharing Natural Hair Care
+          drawSumaCharacter(270, 390, time, -0.45 + Math.sin(time * 3) * 0.15);
+
+          // Table with 3 natural shampoo bottles
+          ctx.fillStyle = '#e7d8c5';
+          ctx.strokeStyle = '#40352f';
+          ctx.lineWidth = 2;
+          ctx.fillRect(360, 320, 390, 14);
+          ctx.strokeRect(360, 320, 390, 14);
+          ctx.fillRect(385, 334, 12, 56);
+          ctx.fillRect(712, 334, 12, 56);
+
+          const bottles = [
+            { x: 420, col: '#5e6e54', name: 'Guava Leaf' },
+            { x: 525, col: '#b96f59', name: 'Pink Guava' },
+            { x: 630, col: '#7c8f70', name: 'Hibiscus' }
+          ];
+          bottles.forEach((bt, i) => {
+            const lift = Math.sin(time * 3.5 + i) * 4;
+            ctx.fillStyle = bt.col;
+            ctx.beginPath();
+            ctx.roundRect(bt.x, 242 + lift, 54, 76, 12);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = '#c6a56b';
+            ctx.fillRect(bt.x + 17, 230 + lift, 20, 12);
+            ctx.fillStyle = '#fffdf9';
+            ctx.font = '600 10px "DM Sans", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(bt.name, bt.x + 27, 284 + lift);
+          });
+
+          drawCaption(
+            'Thoughtful Care for Everyday Families',
+            'ప్రతి కుటుంబానికి అందుబాటులో సహజ సంరక్షణ',
+            'Sulfate-free, pure botanical bottles made affordable and practical',
+            'సల్ఫేట్-రహిత, స్వచ్ఛమైన సహజ షాంపూ సీసాలు'
+          );
+        } else if (idx === 2) {
+          // Scene 3: Organizing Weddings & Mandap Celebrations
+          drawSumaCharacter(210, 390, time, -0.5 + Math.sin(time * 4) * 0.25);
+
+          // Floral Wedding Mandap Arch
+          ctx.strokeStyle = '#b96f59';
+          ctx.lineWidth = 8;
+          ctx.strokeRect(430, 195, 320, 195);
+
+          // Marigold garlands draping across arch
+          ctx.strokeStyle = '#e59a24';
+          ctx.lineWidth = 6;
+          for (let g = 0; g < 3; g++) {
+            ctx.beginPath();
+            ctx.moveTo(430 + g * 106, 195);
+            ctx.quadraticCurveTo(483 + g * 106, 245 + Math.sin(time * 3 + g) * 5, 536 + g * 106, 195);
+            ctx.stroke();
+          }
+
+          // Couple silhouettes under mandap
+          [555, 625].forEach((cx, ci) => {
+            ctx.fillStyle = ci === 0 ? '#c6a56b' : '#b96f59';
+            ctx.beginPath();
+            ctx.roundRect(cx - 16, 290, 32, 98, 12);
+            ctx.fill();
+            ctx.fillStyle = '#e7b594';
+            ctx.beginPath();
+            ctx.arc(cx, 272, 13, 0, Math.PI * 2);
+            ctx.fill();
+          });
+
+          // Falling rose & marigold petals
+          for (let p = 0; p < 12; p++) {
+            const py = 140 + ((time * 55 + p * 23) % 245);
+            const px = 415 + (p * 31) % 350;
+            ctx.fillStyle = p % 2 === 0 ? '#e59a24' : '#d96b78';
+            ctx.beginPath();
+            ctx.arc(px, py, 4.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          drawCaption(
+            'Designing Warm, Memorable Weddings',
+            'అందమైన పెళ్లి వేడుకల నిర్వహణ',
+            'Marigold mandaps, joyful rituals, and seamless family hospitality',
+            'బంతిపూల మండపాలు, ఆత్మీయ వేడుకలు మరియు చక్కని ప్రణాళిక'
+          );
+        } else {
+          // Scene 4: Joyful Birthday Celebrations & Confetti
+          drawSumaCharacter(230, 390, time, -0.65 + Math.sin(time * 5) * 0.25);
+
+          // Floating Balloons
+          const balloons = [
+            { x: 430, y: 170, c: '#b96f59' },
+            { x: 475, y: 145, c: '#c6a56b' },
+            { x: 710, y: 155, c: '#7c8f70' },
+            { x: 755, y: 180, c: '#d97706' }
+          ];
+          balloons.forEach((bl, bi) => {
+            const fy = bl.y + Math.sin(time * 3 + bi) * 7;
+            ctx.strokeStyle = '#82756c';
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.moveTo(bl.x, fy + 22);
+            ctx.lineTo(bl.x, fy + 78);
+            ctx.stroke();
+            ctx.fillStyle = bl.c;
+            ctx.beginPath();
+            ctx.ellipse(bl.x, fy, 18, 23, 0, 0, Math.PI * 2);
+            ctx.fill();
+          });
+
+          // Birthday Cake Table
+          ctx.fillStyle = '#fffdf9';
+          ctx.strokeStyle = '#40352f';
+          ctx.lineWidth = 2;
+          ctx.fillRect(505, 332, 170, 58);
+          ctx.strokeRect(505, 332, 170, 58);
+
+          // Tiered Cake & Flickering Candle
+          ctx.fillStyle = '#f2d3ca';
+          ctx.beginPath();
+          ctx.roundRect(540, 286, 100, 46, 10);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#c6a56b';
+          ctx.fillRect(586, 262, 8, 24);
+          ctx.fillStyle = '#f59e0b';
+          ctx.beginPath();
+          ctx.ellipse(590, 253 + Math.sin(time * 14) * 1.5, 5, 8, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Confetti sparkles
+          for (let c = 0; c < 14; c++) {
+            const cy = 120 + ((time * 65 + c * 21) % 260);
+            const cx = 380 + (c * 34) % 420;
+            ctx.fillStyle = ['#b96f59', '#c6a56b', '#5e6e54', '#e11d48'][c % 4];
+            ctx.fillRect(cx, cy, 6, 6);
+          }
+
+          drawCaption(
+            'Joyful Birthdays & Milestone Gatherings',
+            'ఆనందకరమైన పుట్టినరోజు వేడుకలు',
+            'Creative themes, warm budgets, and celebrations everyone remembers',
+            'సృజనాత్మక అలంకరణలు, తక్కువ బడ్జెట్‌లో మధురమైన వేడుకలు'
+          );
+        }
+      }
+
+      function tick() {
+        const now = Date.now();
+        const dt = Math.min(0.08, Math.max(0.016, (now - prev) / 1000));
+        prev = now;
+        if (playing) t = (t + dt) % (SCENE_DUR * TOTAL);
+        const idx = Math.floor(t / SCENE_DUR);
+        sceneBtns.forEach((b, i) => b.classList.toggle('active', i === idx));
+        try {
+          drawPaperScene(t);
+          drawChapter(idx, t);
+        } catch (err) {
+          // Keep loop resilient across mobile Safari/Android WebViews
+        }
+        window.requestAnimationFrame(tick);
+      }
+
+      // Draw initial frame immediately and run both rAF + fallback timer for mobile Android & iOS
+      drawPaperScene(0);
+      drawChapter(0, 0);
+      window.requestAnimationFrame(tick);
+      window.setInterval(() => {
+        if (playing && !document.hidden) {
+          const idx = Math.floor(t / SCENE_DUR);
+          drawPaperScene(t);
+          drawChapter(idx, t);
+        }
+      }, 60);
+
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) prev = Date.now();
+      });
+      window.addEventListener('pageshow', () => {
+        prev = Date.now();
+      });
+    }
+
+    initMediaPlayback();
+    window.addEventListener('DOMContentLoaded', initMediaPlayback);
+    window.addEventListener('load', initMediaPlayback);
+  })();
+</script>
 </body>
 </html>

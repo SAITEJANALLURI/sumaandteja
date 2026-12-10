@@ -70,8 +70,15 @@
       </div>
       <div class="duo-stage" aria-label="Teja and Suma">
         <div class="duo-node teja-node">
-          <div class="duo-icon-box" style="width:132px;height:132px;overflow:hidden">
-            <svg viewBox="0 0 200 200" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of Teja">
+          <div class="duo-icon-box" style="width:132px;height:132px;overflow:hidden;border:2px solid var(--gold);position:relative;border-radius:50%;background:#f6f0e4">
+            <img
+              id="ourStoryTejaPortrait"
+              src="IMG_7083.jpeg"
+              onerror="if(!this.dataset.step){this.dataset.step='1';this.src='teja.jpeg';}else{this.style.display='none';document.getElementById('tejaFallbackSvg').style.display='block';}"
+              alt="Teja portrait"
+              style="width:100%;height:100%;object-fit:cover;object-position:center 52%;transform:scale(1.42);display:block"
+            />
+            <svg id="tejaFallbackSvg" style="display:none" viewBox="0 0 200 200" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of Teja">
               <defs>
               <linearGradient id="tSkin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DDA783"/><stop offset="1" stop-color="#C98F6B"/></linearGradient>
               <linearGradient id="tNeck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9704F"/><stop offset="1" stop-color="#C58B68"/></linearGradient>
@@ -121,7 +128,7 @@
               <path d="M86 118C94 120 106 120 114 118" stroke="#E6DED2" stroke-width="1.4" fill="none"/>
               <path d="M84 114C92 112 108 112 116 114C113 127 87 127 84 114Z" fill="none" stroke="#7A3A2C" stroke-width="2.4" stroke-linejoin="round"/>
               <path d="M93 123C97 126 103 126 107 123" stroke="#B5645A" stroke-width="2" stroke-linecap="round" fill="none" opacity=".7"/>
-              </svg>
+            </svg>
             <span class="code-badge">&lt;/&gt;</span>
           </div>
           <div class="duo-name" data-i18n="duo.teja.name">Teja</div>
@@ -131,17 +138,17 @@
           <span class="eyebrow bridge-caption" role="img" aria-label="Food and travel">🍜 × ✈️</span>
         </div>
         <div class="duo-node suma-node">
-          <div class="duo-icon-box" style="width:132px;height:132px;overflow:hidden">
-            <span class="sparkle-dot"></span>
-            <svg viewBox="0 0 200 200" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Suma">
-              <defs><radialGradient id="sBg" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#FBE9E0"/><stop offset="1" stop-color="#EBCDBF"/></radialGradient></defs>
-              <rect width="200" height="200" fill="url(#sBg)"/>
-              <circle cx="100" cy="100" r="62" fill="none" stroke="#B96F59" stroke-width="3" stroke-dasharray="3 7" stroke-linecap="round"/>
-              <text x="100" y="128" text-anchor="middle" font-size="96" fill="#B96F59" font-family="Playfair Display, serif" font-weight="500">S</text>
-            </svg>
+          <div class="duo-icon-box" style="width:132px;height:132px;overflow:hidden;border:2px solid var(--gold);position:relative;border-radius:50%;background:#f6f0e4" title="Suma's JPEG portrait">
+            <img
+              id="ourStorySumaPortrait"
+              src="IMG_6858.jpeg"
+              onerror="if(!this.dataset.step){this.dataset.step='1';this.src='273c51d5.jpeg';}else if(this.dataset.step==='1'){this.dataset.step='2';this.src='suma.jpeg';}"
+              alt="Suma portrait"
+              style="width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block"
+            />
           </div>
           <div class="duo-name" data-i18n="duo.suma.name">Suma</div>
-          <div class="duo-role" data-i18n="duo.suma.role">Data Engineer • Food • Travel</div>
+          <div class="duo-role" data-i18n="duo.suma.role">Data Engineer • Guava Care • Celebrations</div>
         </div>
       </div>
       <div class="grid two" style="margin-top:24px">
@@ -153,9 +160,9 @@
         </article>
         <article class="card soft-rose">
           <div class="number" data-i18n="story2.suma.num">SUMA</div>
-          <h3 data-i18n="story2.suma.title">A data engineer who loves food and travel.</h3>
-          <p data-i18n="story2.suma.p">A data engineer from Nellore who did her bachelor's at IIIT Vadodara in Gujarat. Enjoys good food and exploring new places, believes in staying genuine and helping people wherever possible, and dreams of building a natural-products business of her own.</p>
-          <div><span class="pill">Data engineering</span><span class="pill">Nellore</span><span class="pill">IIIT Vadodara</span><span class="pill">Food &amp; travel</span><span class="pill">Natural products</span></div>
+          <h3 data-i18n="story2.suma.title">A data engineer crafting Guava care &amp; joyful celebrations.</h3>
+          <p data-i18n="story2.suma.p">A data engineer from Nellore who did her bachelor's at IIIT Vadodara in Gujarat. Enjoys good food and exploring new places, believes in staying genuine and helping people wherever possible, and dreams of crafting natural Guava shampoos and organizing warm, affordable weddings and birthdays.</p>
+          <div><span class="pill">Data engineering</span><span class="pill">Nellore</span><span class="pill">IIIT Vadodara</span><span class="pill">Guava shampoos</span><span class="pill">Weddings &amp; birthdays</span></div>
         </article>
       </div>
     </div>
