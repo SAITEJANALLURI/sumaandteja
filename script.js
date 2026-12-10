@@ -66,7 +66,7 @@ const translations = {
     "fam2.yeshu.name": "యేషు",
     "fam2.sibling": "తోబుట్టువు",
     "fam2.naga.p": "ఉపాధ్యాయురాలు; విద్యార్థులు నేర్చుకోవడానికి, ఎదగడానికి తోడ్పడతారు.",
-    "fam2.naga.name": "నాగ లక్ష్మి",
+    "fam2.naga.name": "నాగ మల్లి",
     "fam2.mother": "తల్లి",
     "fam2.gopi.p": "మార్కెటింగ్ రంగంలో పనిచేస్తారు.",
     "fam2.gopi.name": "గోపి",

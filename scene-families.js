@@ -115,5 +115,5 @@
   make('nalluri-work', ['farm', 'tailor', 'code'], [-135, -15, 105], 430,
     'Three family members at work: one tends the crops, one sews, one writes code. Ticks appear as each finishes.', ['Koteswararao', 'Sarada', 'Haripriya']);
   make('suma-family-work', ['market', 'teach', 'study'], [-135, -15, 105], 430,
-    'Three members of Suma\'s family at work: one presents a marketing chart, one teaches at a blackboard, one studies at a desk. Ticks appear as each finishes.', ['Gopi', 'Naga Lakshmi', 'Yeshu']);
+    'Three members of Suma\'s family at work: one presents a marketing chart, one teaches at a blackboard, one studies at a desk. Ticks appear as each finishes.', ['Gopi', 'Naga Malli', 'Yeshu']);
 })();
