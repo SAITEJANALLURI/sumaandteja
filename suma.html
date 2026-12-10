@@ -12,6 +12,95 @@
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Suma's Story — gentle editorial styling, layered over the shared site theme */
+    .suma-language .suma-te { display: none; }
+    html[lang="te"] .suma-language .suma-en { display: none; }
+    html[lang="te"] .suma-language .suma-te { display: block; }
+
+    .hero:after { opacity: .22; }
+    .hero .container { position: relative; z-index: 1; }
+    .hero .eyebrow { display: inline-flex; align-items: center; gap: 10px; }
+    .hero .eyebrow:before, .hero .eyebrow:after {
+      content: ""; width: 25px; height: 1px; background: var(--gold); opacity: .8;
+    }
+    .hero h1 { letter-spacing: -.035em; }
+    .hero .lead { max-width: 590px; }
+    .video-frame {
+      margin: 34px auto 0; max-width: 860px; border-radius: 24px;
+      border: 7px solid rgba(255,253,249,.88); box-shadow: 0 24px 70px rgba(76,52,39,.14);
+      outline: 1px solid var(--line); background: #2b211c;
+    }
+    .video-frame video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; }
+
+    .suma-glance .section-head { margin-bottom: 28px; }
+    .suma-glance .grid { gap: 14px; }
+    .suma-glance .card {
+      border-radius: 20px; padding: 23px 22px; position: relative; overflow: hidden;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .suma-glance .card:after {
+      content: ""; position: absolute; width: 78px; height: 78px; right: -30px; top: -30px;
+      border: 1px solid rgba(185,111,89,.18); border-radius: 50%;
+    }
+    .suma-glance .card:hover { transform: translateY(-4px); box-shadow: 0 20px 42px rgba(76,52,39,.11); }
+    .suma-glance .card h3 { margin-top: 8px; }
+
+    .suma-article {
+      max-width: 790px; padding: clamp(24px, 5vw, 54px); border: 1px solid var(--line);
+      border-radius: 28px; background: rgba(255,253,249,.76); box-shadow: var(--shadow);
+      position: relative;
+    }
+    .suma-article:before {
+      content: "A LITTLE PORTRAIT"; display: block; width: fit-content; margin: 0 auto 28px;
+      padding: 6px 13px; border: 1px solid var(--line); border-radius: 30px;
+      color: var(--terra); font-size: .64rem; font-weight: 700; letter-spacing: .18em;
+    }
+    .suma-article > h2 {
+      margin-top: 42px; margin-bottom: 12px; color: var(--terra-dark);
+      font-size: clamp(1.45rem, 3vw, 1.85rem); line-height: 1.25;
+    }
+    .suma-article > h2:first-of-type { margin-top: 0; }
+    .suma-article > p { color: #6f6259; font-size: 1.015rem; line-height: 1.9; }
+    .suma-article > h2:not(:first-of-type) { position: relative; padding-left: 19px; }
+    .suma-article > h2:not(:first-of-type):before {
+      content: ""; position: absolute; left: 0; top: .18em; bottom: .18em; width: 3px;
+      border-radius: 4px; background: var(--gold);
+    }
+    .suma-dream-intro { text-align: center; max-width: 640px; margin: 0 auto 24px; }
+    .suma-dreams { margin: 24px 0 0; gap: 18px; }
+    .suma-dreams .card {
+      min-width: 0; min-height: 100%; border-radius: 22px; padding: 27px;
+      border: 1px solid rgba(198,165,107,.28); box-shadow: 0 12px 32px rgba(76,52,39,.055);
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .suma-dreams .card:hover { transform: translateY(-5px); box-shadow: 0 22px 42px rgba(76,52,39,.12); }
+    .suma-dreams .number { display: flex; align-items: center; gap: 9px; letter-spacing: .12em; line-height: 1.5; }
+    .suma-dreams .number:before { content: "✦"; color: var(--gold); font-size: 1rem; }
+    .suma-dreams h3 { margin: 16px 0 8px; font-size: clamp(1.25rem, 2.4vw, 1.55rem); }
+    .suma-dreams p { line-height: 1.8; color: #6f6259; }
+    .suma-dream-note {
+      margin: 26px 0 0 !important; padding: 18px 22px; border-radius: 16px;
+      background: #f6f0e4; border-left: 3px solid var(--gold); font-style: italic;
+    }
+    .suma-closing { margin-top: 48px !important; padding-top: 25px; border-top: 1px solid var(--line); }
+    .suma-signoff { text-align: center; color: var(--terra) !important; font-family: 'Playfair Display', serif; font-size: 1.35rem !important; }
+
+    @media (max-width: 760px) {
+      .hero { padding-top: 48px; }
+      .video-frame { margin-top: 24px; border-width: 4px; border-radius: 16px; }
+      .suma-article { padding: 25px 20px; border-radius: 21px; }
+      .suma-article:before { margin-bottom: 24px; }
+      .suma-article > h2 { margin-top: 32px; }
+      .suma-article > p { font-size: .98rem; line-height: 1.8; }
+      .suma-dreams { gap: 14px; }
+      .suma-dreams .card { padding: 23px 20px; }
+      .suma-glance .card:hover, .suma-dreams .card:hover { transform: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .suma-glance .card, .suma-dreams .card { transition: none; }
+    }
+  </style>
 </head>
 <body>
 <header class="site-header">
@@ -40,17 +129,28 @@
   <section class="hero">
     <div class="container reveal">
       <div class="eyebrow" data-i18n="suma.eyebrow">Where she comes from</div>
-      <h1 data-i18n="suma.title">Suma's story</h1>
+      <h1 data-i18n="suma.title">Suma's story.</h1>
       <p class="lead" data-i18n="suma.lead">The places and people that shaped her, in the order she lived them.</p>
-      <figure class="video-frame" style="max-width:860px;margin:28px auto 0">
-        <video autoplay muted loop playsinline preload="auto" poster="suma-story-poster.jpg" aria-label="A short hand-drawn film of Suma's story: born and brought up in Nellore, schooling in Nellore, a bachelor's degree at IIIT Vadodara in Gujarat, and now a data engineer in healthcare.">
+      <figure class="video-frame" aria-label="Suma's story video">
+        <video
+          controls
+          autoplay
+          muted
+          loop
+          playsinline
+          webkit-playsinline
+          preload="metadata"
+          poster="suma-story-poster.jpg"
+          aria-label="A short hand-drawn film of Suma's story: born and brought up in Nellore, schooling in Nellore, a bachelor's degree at IIIT Vadodara in Gujarat, and now a data engineer in healthcare."
+        >
           <source src="suma-story.mp4" type="video/mp4">
+          Your browser does not support HTML video. Please try opening this page in an up-to-date browser.
         </video>
       </figure>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section suma-glance">
     <div class="container">
       <div class="section-head">
         <div class="eyebrow" data-i18n="suma.glance.eyebrow">At a glance</div>
@@ -67,7 +167,7 @@
   </section>
 
   <section class="section">
-    <div class="container article">
+    <div class="container article suma-article">
       <h2 data-i18n="suma.a1.h">Two languages, one childhood</h2>
       <p data-i18n="suma.a1.p">Suma was born and brought up in Nellore, a coastal city in Andhra Pradesh where Telugu is the language of the streets. Her mother tongue, though, is Tamil. So from the start she has lived between two languages: one that belongs to her roots, and one that belongs to the city around her. People who grow up like that rarely think of it as special, but to me it says a lot. Moving comfortably between two worlds is a real skill, and the people who have it are usually good listeners too.</p>
       <h2 data-i18n="suma.a2.h">School days in Nellore</h2>
@@ -76,9 +176,52 @@
       <p data-i18n="suma.a3.p">After school she moved to Gujarat for her bachelor's degree at IIIT Vadodara. That's a long way from Nellore: a different state, different food, a different language on the signboards. Leaving home for college is a big step for anyone, and going that far takes a bit of courage. It also led her towards a career built on data.</p>
       <h2 data-i18n="suma.a4.h">Data, in healthcare</h2>
       <p data-i18n="suma.a4.p">Today Suma works as a data engineer at a healthcare company. In plain words: hospitals, clinics and labs produce a huge amount of information, and somebody has to make sure it arrives in the right place, in the right shape, and can be trusted. That somebody is a data engineer. It's quiet work that mostly goes unseen, but good decisions about people's health sit on top of it. I like that her job connects, in its own small way, to something she believes in: helping people.</p>
-      <h2 data-i18n="suma.a5.h">What I'm noticing</h2>
+      <h2 class="suma-language">
+        <span class="suma-en">Dreams she'd love to bring to life</span>
+        <span class="suma-te">ఆమె నిజం చేయాలనుకునే కలలు</span>
+      </h2>
+      <p class="suma-language suma-dream-intro">
+        <span class="suma-en">Beyond her work in data, Suma has a creative side and a couple of ideas she hopes to explore someday. What I like about these dreams is that both begin with the same thought: making something thoughtful, useful and affordable for everyday people.</span>
+        <span class="suma-te">డేటా రంగంలో తన పనికి మించి, సుమలో ఒక సృజనాత్మక కోణం కూడా ఉంది. భవిష్యత్తులో ప్రయత్నించాలని ఆమెకు కొన్ని అందమైన ఆలోచనలు ఉన్నాయి. ఈ రెండు కలల్లో నాకు నచ్చేది ఒక్కటే — అందంగా, ఉపయోగకరంగా ఉండే వాటిని ప్రతి ఒక్కరికీ అందుబాటులో ఉండే ధరలో అందించాలనే ఆలోచన.</span>
+      </p>
+      <div class="grid two suma-dreams">
+        <article class="card soft-rose">
+          <div class="number suma-language">
+            <span class="suma-en">A LITTLE CARE, MADE WITH THOUGHT</span>
+            <span class="suma-te">ప్రకృతి స్ఫూర్తితో జుట్టు సంరక్షణ</span>
+          </div>
+          <h3 class="suma-language">
+            <span class="suma-en">Naturally inspired shampoos</span>
+            <span class="suma-te">సహజ పదార్థాలతో షాంపూలు</span>
+          </h3>
+          <p class="suma-language">
+            <span class="suma-en">She'd love to explore creating her own range of gentle, naturally inspired shampoos — thoughtfully made, practical for everyday use and priced so more people can enjoy them.</span>
+            <span class="suma-te">మృదువైన, సహజ పదార్థాల స్ఫూర్తితో తన సొంత షాంపూల శ్రేణిని రూపొందించాలని ఆమెకు ఆసక్తి. రోజువారీ వినియోగానికి అనువుగా, నాణ్యతపై శ్రద్ధతో, ఎక్కువ మందికి అందుబాటులో ఉండే ధరలో వాటిని తయారు చేయాలన్నది ఆమె ఆలోచన.</span>
+          </p>
+        </article>
+        <article class="card soft-sage">
+          <div class="number suma-language">
+            <span class="suma-en">MEANINGFUL MOMENTS, WITHOUT THE BIG BILL</span>
+            <span class="suma-te">తక్కువ ఖర్చుతో అందమైన వేడుకలు</span>
+          </div>
+          <h3 class="suma-language">
+            <span class="suma-en">An affordable event-planning venture</span>
+            <span class="suma-te">బడ్జెట్‌కు సరిపోయే ఈవెంట్ మేనేజ్‌మెంట్</span>
+          </h3>
+          <p class="suma-language">
+            <span class="suma-en">Another dream is to build a small event-management firm that helps families celebrate birthdays, intimate gatherings and special occasions beautifully — with thoughtful planning, creative touches and budgets that feel comfortable.</span>
+            <span class="suma-te">పుట్టినరోజులు, చిన్న కుటుంబ వేడుకలు, ప్రత్యేక సందర్భాలను అందంగా నిర్వహించే ఒక చిన్న ఈవెంట్ మేనేజ్‌మెంట్ సంస్థను ప్రారంభించాలన్నది ఆమె మరో కల. చక్కని ప్రణాళిక, సృజనాత్మక ఆలోచనలు, కుటుంబాలకు భారంగా అనిపించని బడ్జెట్ — ఇవే దాని ప్రత్యేకత కావాలని ఆమె కోరుకుంటుంది.</span>
+          </p>
+        </article>
+      </div>
+      <p class="muted suma-language suma-dream-note">
+        <span class="suma-en">Perhaps the best part is that neither dream is about making things extravagant. They are about making everyday care and life's celebrations a little more accessible. I hope she gets to explore both, in her own time and in her own way.</span>
+        <span class="suma-te">ఈ రెండు కలల్లోనూ గొప్పగా ఖర్చు చేయడం ముఖ్యం కాదు; రోజువారీ సంరక్షణను, జీవితంలోని వేడుకలను మరింత మందికి అందుబాటులోకి తీసుకురావడమే అసలు ఉద్దేశం. తనకు నచ్చిన సమయంలో, తనదైన పద్ధతిలో ఈ రెండు ఆలోచనలను ఆమె నిజం చేసుకోవాలని కోరుకుంటున్నాను.</span>
+      </p>
+
+      <h2 class="suma-closing" data-i18n="suma.a5.h">What I'm noticing</h2>
       <p data-i18n="suma.a5.p">Put the pieces side by side — a Tamil-speaking girl in a Telugu-speaking city, a student in Gujarat, an engineer working with health data — and what stands out isn't any single one of them. It's that she keeps adapting without making a fuss. We talk about food, about places we'd love to see, and about wanting to be genuine and useful to other people. This page is my small way of saying that I'm paying attention.</p>
-      <p class="muted" style="margin-top:28px;font-style:italic" data-i18n="suma.note">More chapters will be added later, in her own words.</p>
+      <p class="muted suma-signoff" style="margin-top:28px;font-style:italic" data-i18n="suma.note">More chapters will be added later, in her own words.</p>
     </div>
   </section>
 </main>
