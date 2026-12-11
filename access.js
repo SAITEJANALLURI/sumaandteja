@@ -54,10 +54,47 @@
     const email = await getIdentity();
     if (!email) return; // not behind Cloudflare Access (e.g. GitHub Pages) - nothing to show
 
-    const who = document.createElement('span'); who.className = 'who';
-    const out = document.createElement('a'); out.className = 'nav-logout'; out.href = '/cdn-cgi/access/logout';
-    const paint = () => { const t = TXT[lang()]; who.textContent = t.signed + ' ' + email; out.textContent = t.logout; };
-    paint(); nav.appendChild(who); nav.appendChild(out);
+    const account = document.createElement('div');
+    account.className = 'nav-auth';
+    account.setAttribute('aria-label', 'Account');
+
+    const who = document.createElement('div');
+    who.className = 'nav-user';
+    who.setAttribute('role', 'status');
+
+    const avatar = document.createElement('span');
+    avatar.className = 'nav-avatar';
+    avatar.setAttribute('aria-hidden', 'true');
+    avatar.textContent = email.charAt(0).toUpperCase();
+
+    const details = document.createElement('span');
+    details.className = 'nav-user-details';
+
+    const label = document.createElement('span');
+    label.className = 'nav-user-label';
+
+    const address = document.createElement('span');
+    address.className = 'nav-user-email';
+    address.textContent = email;
+
+    details.append(label, address);
+    who.append(avatar, details);
+
+    const out = document.createElement('a');
+    out.className = 'nav-logout';
+    out.href = '/cdn-cgi/access/logout';
+    out.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 17l5-5-5-5M15 12H3M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg><span></span>';
+    const logoutLabel = out.querySelector('span');
+
+    const paint = () => {
+      const t = TXT[lang()];
+      label.textContent = t.signed;
+      logoutLabel.textContent = t.logout;
+      out.setAttribute('aria-label', t.logout);
+    };
+    paint();
+    account.append(who, out);
+    nav.appendChild(account);
     new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 
     const ok = await allowedPages(await getConfig(), email);
