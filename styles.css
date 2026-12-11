@@ -395,3 +395,42 @@ html[lang="te"] h1,html[lang="te"] h2,html[lang="te"] h3{line-height:1.4}
 .nav a.locked::after{content:" \1F512";font-size:.72em}
 .access-toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#3b2b26;color:#fff;padding:10px 18px;border-radius:999px;font-size:.84rem;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:90vw;text-align:center}
 .access-toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* Cloudflare Access account controls */
+.nav-auth{
+  display:inline-flex;align-items:center;gap:10px;margin-left:4px;
+  padding-left:14px;border-left:1px solid var(--line);flex-shrink:0;
+}
+.nav-user{display:inline-flex;align-items:center;gap:9px;min-width:0}
+.nav-avatar{
+  width:34px;height:34px;display:grid;place-items:center;flex:0 0 34px;
+  border-radius:50%;background:#f1e3dc;border:1px solid #e4c9bd;
+  color:var(--terra-dark);font-size:.82rem;font-weight:700;text-transform:uppercase;
+}
+.nav-user-details{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.nav-user-label{font-size:.62rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.nav-user-email{max-width:168px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink);font-size:.76rem;font-weight:600}
+.nav a.nav-logout{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:35px;padding:7px 12px;border:1px solid var(--line);border-radius:22px;
+  background:var(--paper);color:var(--terra-dark);font-size:.78rem;font-weight:600;
+  white-space:nowrap;transition:background .2s,border-color .2s,color .2s,transform .2s;
+}
+.nav a.nav-logout:hover{background:#f4e8e2;border-color:#dfc1b5;color:var(--terra-dark);transform:translateY(-1px)}
+.nav-logout svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav a.nav-logout:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
+
+@media(max-width:760px){
+  .nav-auth{
+    width:100%;margin:7px 0 0;padding:14px 0 0;border-left:0;border-top:1px solid var(--line);
+    justify-content:space-between;gap:12px;
+  }
+  .nav-user-email{max-width:min(54vw,250px)}
+  .nav a.nav-logout{min-height:36px;padding:7px 13px}
+}
+@media(max-width:360px){
+  .nav-auth{align-items:flex-start;flex-direction:column}
+  .nav-user-email{max-width:calc(100vw - 90px)}
+  .nav a.nav-logout{align-self:flex-start}
+}
+
