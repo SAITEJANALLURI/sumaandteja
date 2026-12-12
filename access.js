@@ -5,8 +5,9 @@
   const TXT = {
     en: { logout: 'Log out', signed: 'Signed in as' },
     te: { logout: 'లాగ్ అవుట్', signed: 'సైన్ ఇన్:' },
+    ta: { logout: 'வெளியேறு', signed: 'உள்நுழைந்தவர்:' },
   };
-  const lang = () => (document.documentElement.lang === 'te' ? 'te' : 'en');
+  const lang = () => (['te', 'ta'].includes(document.documentElement.lang) ? document.documentElement.lang : 'en');
   const norm = (s) => String(s || '').trim().toLowerCase();
 
   async function getIdentity() {
