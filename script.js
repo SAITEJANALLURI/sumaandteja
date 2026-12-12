@@ -655,7 +655,7 @@ function applyLanguage(lang) {
   document.querySelectorAll('[data-i18n-ph]').forEach(el => {
     const key = el.getAttribute('data-i18n-ph');
     if (translations[lang] && translations[lang][key]) {
-      el.setAttribute('placeholder', translations.te[key]);
+      el.setAttribute('placeholder', translations[lang][key]);
     } else if (el.dataset.enPh) {
       el.setAttribute('placeholder', el.dataset.enPh);
     }
