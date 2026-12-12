@@ -711,6 +711,18 @@ function captureEnglish() {
 
 function applyLanguage(lang) {
   captureEnglish();
+
+  // Keep the same piece of the page in view while translated text reflows.
+  // This prevents longer/shorter Telugu and Tamil lines from shifting the reader.
+  const viewportAnchor = [...document.querySelectorAll('[data-i18n]')]
+    .map(el => ({ el, rect: el.getBoundingClientRect() }))
+    .filter(item => item.rect.height > 0 && item.rect.bottom > 0 && item.rect.top < window.innerHeight)
+    .sort((a, b) =>
+      Math.abs((a.rect.top + a.rect.bottom) / 2 - window.innerHeight * 0.45) -
+      Math.abs((b.rect.top + b.rect.bottom) / 2 - window.innerHeight * 0.45)
+    )[0];
+  const anchorTop = viewportAnchor ? viewportAnchor.rect.top : null;
+
   document.documentElement.lang = lang;
   localStorage.setItem('siteLang', lang);
 
@@ -735,6 +747,13 @@ function applyLanguage(lang) {
   document.querySelectorAll('.lang-opt').forEach(opt => {
     opt.classList.toggle('active', opt.dataset.lang === lang);
   });
+
+  // Correct the scroll offset immediately after the browser has recalculated layout.
+  if (viewportAnchor && anchorTop !== null) {
+    const newTop = viewportAnchor.el.getBoundingClientRect().top;
+    const shift = newTop - anchorTop;
+    if (Math.abs(shift) > 1) window.scrollTo(0, window.scrollY + shift);
+  }
 }
 
 const langBtn = document.querySelector('#langToggle');
