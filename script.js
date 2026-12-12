@@ -756,14 +756,15 @@ function applyLanguage(lang) {
   }
 }
 
-const langBtn = document.querySelector('#langToggle');
-if (langBtn) {
-  langBtn.addEventListener('click', () => {
-    const langs = ['en', 'te', 'ta'];
-    const currentLang = localStorage.getItem('siteLang') || 'en';
-    applyLanguage(langs[(langs.indexOf(currentLang) + 1) % langs.length]);
+const langOptions = document.querySelectorAll('#langToggle .lang-opt');
+langOptions.forEach(option => {
+  option.addEventListener('click', () => {
+    const requestedLanguage = option.dataset.lang;
+    if (['en', 'te', 'ta'].includes(requestedLanguage)) {
+      applyLanguage(requestedLanguage);
+    }
   });
-}
+});
 
 const savedLang = localStorage.getItem('siteLang') || 'en';
 applyLanguage(savedLang);
