@@ -12,7 +12,7 @@ This folder is the native-app workspace. The existing website remains the conten
 
 ## Prerequisites
 
-- Node.js 20 or later (use the Node version supported by the selected Capacitor release).
+- Node.js 24 or later for Capacitor 9.
 - Android Studio + Android SDK for Android builds.
 - macOS + Xcode for iOS builds.
 - An Apple Developer account is not needed to begin building or run on your own iPhone from Xcode. Paid membership is needed for TestFlight, Ad Hoc distribution and production push notification setup.
@@ -71,3 +71,7 @@ Use the Capacitor Share API for user-initiated sharing. Share only content the s
 - Bundle identifier: `com.saitejanalluri.sumaandteja`
 
 Do not change the bundle identifier after distributing builds, as that creates a different app identity.
+
+## Current toolchain note
+
+This scaffold targets Capacitor 9. Check the current Capacitor environment requirements before installing: Node.js 24+, Android Studio for Android, and a supported macOS/Xcode combination for iOS. The iOS native project can only be generated and built on macOS. A free Apple developer account allows personal-device testing from Xcode; TestFlight, Ad Hoc distribution and push notification capabilities require paid membership. See Apple's current membership and device distribution guidance.
