@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="144" viewBox="0 0 520 144" role="img" aria-labelledby="title desc">
+  <title id="title">Suma &amp; Teja</title>
+  <desc id="desc">Suma and Teja — a little corner of our world.</desc>
+  <g transform="translate(12 12)">
+    <rect x="0" y="0" width="120" height="120" rx="30" fill="#B96F59"/>
+    <path d="M59 17C62.5 43 73 53.5 99 57C73 60.5 62.5 71 59 97C55.5 71 45 60.5 19 57C45 53.5 55.5 43 59 17Z" fill="#FFFDF9"/>
+    <path d="M91 12C92.2 19 95 21.8 102 23C95 24.2 92.2 27 91 34C89.8 27 87 24.2 80 23C87 21.8 89.8 19 91 12Z" fill="#E9C98A"/>
+  </g>
+  <text x="158" y="76" fill="#40352F" font-family="Georgia, 'Times New Roman', serif" font-size="48" letter-spacing="-1.4">Suma <tspan fill="#B96F59">&amp;</tspan> Teja</text>
+  <text x="161" y="108" fill="#82756C" font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="3.2">A LITTLE CORNER OF OUR WORLD</text>
+</svg>
