@@ -279,6 +279,17 @@ function captureEnglish() {
 
 function applyLanguage(lang) {
   captureEnglish();
+
+  // Preserve the reader's viewport position when translated text changes line wrapping.
+  const viewportAnchor = [...document.querySelectorAll('[data-i18n]')]
+    .map(el => ({ el, rect: el.getBoundingClientRect() }))
+    .filter(item => item.rect.height > 0 && item.rect.bottom > 0 && item.rect.top < window.innerHeight)
+    .sort((a, b) =>
+      Math.abs((a.rect.top + a.rect.bottom) / 2 - window.innerHeight * 0.45) -
+      Math.abs((b.rect.top + b.rect.bottom) / 2 - window.innerHeight * 0.45)
+    )[0];
+  const anchorTop = viewportAnchor ? viewportAnchor.rect.top : null;
+
   document.documentElement.lang = lang;
   localStorage.setItem('siteLang', lang);
 
@@ -301,17 +312,28 @@ function applyLanguage(lang) {
   });
 
   document.querySelectorAll('.lang-opt').forEach(opt => {
-    opt.classList.toggle('active', opt.dataset.lang === lang);
+    const isActive = opt.dataset.lang === lang;
+    opt.classList.toggle('active', isActive);
+    opt.setAttribute('aria-pressed', String(isActive));
   });
+
+  if (viewportAnchor && anchorTop !== null) {
+    const newTop = viewportAnchor.el.getBoundingClientRect().top;
+    const shift = newTop - anchorTop;
+    if (Math.abs(shift) > 1) window.scrollTo(0, window.scrollY + shift);
+  }
 }
 
-const langBtn = document.querySelector('#langToggle');
-if (langBtn) {
-  langBtn.addEventListener('click', () => {
-    const nextLang = (localStorage.getItem('siteLang') || 'en') === 'en' ? 'te' : 'en';
-    applyLanguage(nextLang);
-  });
-}
+// Each language is selected directly; no forward-only EN/TE cycle.
+document.addEventListener('click', event => {
+  const option = event.target.closest('#langToggle .lang-opt[data-lang]');
+  if (!option) return;
+  const requestedLanguage = option.dataset.lang;
+  if (requestedLanguage === 'en' || requestedLanguage === 'te') {
+    event.preventDefault();
+    applyLanguage(requestedLanguage);
+  }
+});
 
 const savedLang = localStorage.getItem('siteLang') || 'en';
 applyLanguage(savedLang);
