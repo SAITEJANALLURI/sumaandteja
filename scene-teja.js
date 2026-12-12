@@ -2,7 +2,7 @@
 (function () {
   const SC = (window.SCENES = window.SCENES || {});
   const R = window.RIG;
-  const { C, E, P, mix, legs, walkSeg, fig, inkFill, rr, ln, text, seg, breathe, pulse, sparks, tickBadge, bubble, arcPt, plane, star } = R;
+  const { C, E, P, mix, legs, walkSeg, fig, inkFill, rr, ln, text, seg, breathe, pulse, sparks, tickBadge, bubble, arcPt, plane, star, lerp } = R;
   const TEJ = { ink: '#5E6E54', far: '#b8c4ac' };
   const REST = P({ hF: [12, -60], hB: [-4, -52] });
   const LOOK = P({ hF: [10, -96], hB: [-4, -54], head: [7, -116] });
