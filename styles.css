@@ -499,3 +499,11 @@ html[lang="te"] h1,html[lang="te"] h2,html[lang="te"] h3{line-height:1.4}
   }
   .nav-user-email{max-width:150px}
 }
+
+
+/* iOS safe-area: keep the sticky header below the status bar in Capacitor. */
+@supports (padding-top: env(safe-area-inset-top)) {
+  .site-header {
+    padding-top: env(safe-area-inset-top);
+  }
+}
