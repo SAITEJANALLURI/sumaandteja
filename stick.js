@@ -1216,13 +1216,18 @@
     }
     start(id) {
       const play = this.getAttribute('play') || 'click';
+      const always = this.hasAttribute('always') || play === 'loop';
       const v = add(this.cv, id, {
         loop: play === 'loop',
+        always,
         ground: !this.hasAttribute('no-ground'),
         floor: !this.hasAttribute('no-floor'),
         zoom: Number(this.getAttribute('zoom')) || 1,
       });
       this.v = v;
+      // Looping hero scenes should start immediately, independent of scroll
+      // observer timing or the page's selected display language.
+      if (always) v.play(true);
       this.setAttribute('role', 'img');
       if (!this.hasAttribute('aria-label')) {
         this.setAttribute('aria-label', this.getAttribute('label') || v.def.label || id);
