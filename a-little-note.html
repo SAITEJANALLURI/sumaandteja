@@ -18,10 +18,10 @@
   <div class="nav-wrap">
     <a class="brand" href="index.html" data-i18n="brand">A little <span>something</span></a>
     <div class="header-controls">
-      <button id="langToggle" class="lang-toggle" type="button" aria-label="Switch language">
-        <span class="lang-opt active" data-lang="en">EN</span>
-        <span class="lang-opt" data-lang="te">తెలుగు</span>
-      </button>
+      <div id="langToggle" class="lang-toggle" role="group" aria-label="Choose language">
+        <button class="lang-opt active" type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button class="lang-opt" type="button" data-lang="te" aria-pressed="false">తెలుగు</button>
+      </div>
       <button class="menu-toggle" type="button" aria-label="Toggle navigation">Menu</button>
     </div>
     <nav class="nav">
@@ -115,7 +115,7 @@
   <span data-i18n="footer.line1">THOUGHTFULLY MADE FOR SUMA <span>♡</span></span>
   <strong data-i18n="footer.line2">DESIGNED BY TEJA</strong>
 </footer>
-<script src="script.js"></script>
+<script src="script.js?v=20261213-mobile-langfix"></script>
 <script src="access.js" defer></script>
 <script src="stick.js" defer></script>
 <script src="scene-kit.js" defer></script>
