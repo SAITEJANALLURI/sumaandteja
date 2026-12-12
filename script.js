@@ -745,7 +745,9 @@ function applyLanguage(lang) {
   });
 
   document.querySelectorAll('.lang-opt').forEach(opt => {
-    opt.classList.toggle('active', opt.dataset.lang === lang);
+    const isActive = opt.dataset.lang === lang;
+    opt.classList.toggle('active', isActive);
+    opt.setAttribute('aria-pressed', String(isActive));
   });
 
   // Correct the scroll offset immediately after the browser has recalculated layout.
