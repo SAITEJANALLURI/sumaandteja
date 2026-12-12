@@ -138,4 +138,43 @@
     if(T>7.3) {sparks(g,185,-130,seg(T,7.3,8.1),24,8,'#c6a56b');}
     KIT.tag(g,w.x,'Teja','one journey, many chapters',TEJ.ink);
   }};
+  // A single continuous film that cross-fades through all seven story chapters.
+  // The page's hero references this scene ID; keeping it registered here ensures
+  // the custom stick-scene element can resolve and play it.
+  const featureChapters = [
+    'teja-school', 'teja-college', 'teja-melbourne', 'teja-career',
+    'teja-cricket', 'teja-travel', 'teja-future'
+  ];
+  const featureSegment = 7.2;
+  const featureOverlap = 0.65;
+  const featureStep = featureSegment - featureOverlap;
+  SC['teja-feature-film'] = {
+    dur: featureSegment + featureStep * (featureChapters.length - 1),
+    width: 440,
+    label: 'A continuous animated short film of Teja’s journey.',
+    draw(g, S) {
+      const T = S.on ? S.u * this.dur : 0;
+      featureChapters.forEach((id, index) => {
+        const chapter = SC[id];
+        if (!chapter) return;
+        const start = index * featureStep;
+        const localT = T - start;
+        if (localT < 0 || localT > featureSegment) return;
+        const fadeIn = index === 0 ? 1 : E.soft(seg(T, start, start + featureOverlap));
+        const fadeOut = index === featureChapters.length - 1
+          ? 1
+          : 1 - E.soft(seg(T, start + featureSegment - featureOverlap, start + featureSegment));
+        const alpha = Math.max(0, Math.min(1, fadeIn * fadeOut));
+        if (!alpha) return;
+        g.save();
+        g.globalAlpha *= alpha;
+        chapter.draw(g, Object.assign({}, S, {
+          on: true,
+          u: Math.max(0, Math.min(1, localT / chapter.dur))
+        }));
+        g.restore();
+      });
+    }
+  };
+
 })();
