@@ -613,6 +613,18 @@ const translations = {
 "things.menu.m": "<strong>மெயின் கோர்ஸ்:</strong> சுவையான சைவ உணவு",
 "things.menu.d": "<strong>டெசர்ட்:</strong> இருவரும் பகிர்ந்துகொள்வது",
 "things.split.eyebrow": "ஒரு சின்ன சோதனை",
+"teja.nav.roots": "வேர்கள்",
+"teja.nav.degree": "பட்டப்படிப்பு",
+"teja.nav.melbourne": "மெல்போர்ன்",
+"teja.nav.work": "வேலை",
+"teja.nav.cricket": "கிரிக்கெட்",
+"teja.nav.travel": "பயணம்",
+"teja.nav.future": "எதிர்காலம்",
+"form.q1.ph": "உங்கள் மனதில் இருக்கும் இடம்…",
+"form.q4.ph": "எதுவாக இருந்தாலும் சரி…",
+"form.q5.ph": "தி ஸ்வீட் எடிட், தி வெஜ்ஜி டேபிள், ஃபுட் தட் ஹெல்ப்ஸ்… அல்லது உங்கள் சொந்த யோசனை!",
+"form.q6.ph": "சின்னதோ பெரியதோ…",
+"form.q7.ph": "ஒரு ஆலோசனை, ஒரு கேள்வி அல்லது ஏதாவது யோசனை…",
   }
 };
 
@@ -641,7 +653,7 @@ function applyLanguage(lang) {
 
   document.querySelectorAll('[data-i18n-ph]').forEach(el => {
     const key = el.getAttribute('data-i18n-ph');
-    if (lang === 'te' && translations.te[key]) {
+    if (translations[lang] && translations[lang][key]) {
       el.setAttribute('placeholder', translations.te[key]);
     } else if (el.dataset.enPh) {
       el.setAttribute('placeholder', el.dataset.enPh);
