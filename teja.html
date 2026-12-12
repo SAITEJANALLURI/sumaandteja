@@ -13,6 +13,13 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css">
   <style>
+
+    .journey-film{position:relative}
+    .journey-film:before{content:"THE TEJA STORY • ANIMATED SHORT FILM";position:absolute;z-index:2;top:14px;left:16px;padding:7px 11px;border-radius:999px;background:rgba(255,253,249,.82);backdrop-filter:blur(8px);font-size:.62rem;font-weight:700;letter-spacing:.13em;color:var(--terra-dark);box-shadow:0 4px 14px rgba(76,52,39,.08)}
+    .journey-film stick-scene{height:310px}
+    .journey-film .journey-caption{font-size:clamp(.88rem,1.5vw,1rem);padding:15px 20px}
+    .teja-chapter-nav a{scroll-margin-top:90px}
+    @media(max-width:760px){.journey-film stick-scene{height:245px}.journey-film:before{top:9px;left:9px;font-size:.52rem;padding:6px 8px}}
     /* Teja's Story — richer editorial motion and chapter-led storytelling */
     .teja-hero-copy h1{font-size:clamp(3rem,7vw,5.6rem);line-height:.98;letter-spacing:-.055em;margin:14px 0 20px}
     .teja-hero-copy h1 em{display:block;color:var(--terra);font-style:normal}
@@ -147,7 +154,7 @@
         </div>
       </div>
       <figure class="journey-film" aria-label="An animated illustration of Teja's journey from Chimakurthy to Melbourne">
-        <stick-scene scene="teja-journey" play="loop" style="display:block;width:100%;height:300px" label="Teja walking through the chapters of his journey"></stick-scene>        <figcaption class="journey-caption">A little hometown. A few brave leaps. A life still unfolding.</figcaption>
+        <stick-scene scene="teja-feature-film" play="loop" style="display:block;width:100%;height:300px" label="A continuous animated short film of Teja’s journey from childhood through college, Melbourne, career, cricket, travel and future goals"></stick-scene>        <figcaption class="journey-caption">A continuous little film — from the first steps in Chimakurthy to the dreams still ahead.</figcaption>
       </figure>
       <nav class="teja-chapter-nav" aria-label="Jump to a chapter">
         <a href="#teja-school-chapter">The roots</a><a href="#teja-college-chapter">The degree</a><a href="#teja-melbourne-chapter">Melbourne</a><a href="#teja-career-chapter">The work</a><a href="#teja-cricket-chapter">Cricket</a><a href="#teja-travel-chapter">Travel</a><a href="#teja-future-chapter">The future</a>
@@ -160,7 +167,7 @@
       <div class="section-head">
         <div class="eyebrow">A little animated film</div>
         <h2>Little scenes from the journey.</h2>
-        <p class="teja-film-intro">The story, told in the same hand-drawn stick-character style as Suma's animated scenes. Tap any scene to replay it.</p>
+        <p class="teja-film-intro">A continuous animated short film connects all seven chapters, with soft scene transitions. The individual scenes below can still be replayed whenever you like.</p>
       </div>
       <div class="teja-scene-grid">
         <article id="teja-school-chapter" class="teja-scene-card soft-rose">
