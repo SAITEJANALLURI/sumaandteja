@@ -758,14 +758,15 @@ function applyLanguage(lang) {
   }
 }
 
-const langOptions = document.querySelectorAll('#langToggle .lang-opt');
-langOptions.forEach(option => {
-  option.addEventListener('click', () => {
-    const requestedLanguage = option.dataset.lang;
-    if (['en', 'te', 'ta'].includes(requestedLanguage)) {
-      applyLanguage(requestedLanguage);
-    }
-  });
+// Delegate language selection so it keeps working even if header markup is re-rendered.
+document.addEventListener('click', event => {
+  const option = event.target.closest('#langToggle .lang-opt[data-lang]');
+  if (!option) return;
+  const requestedLanguage = option.dataset.lang;
+  if (['en', 'te', 'ta'].includes(requestedLanguage)) {
+    event.preventDefault();
+    applyLanguage(requestedLanguage);
+  }
 });
 
 const savedLang = localStorage.getItem('siteLang') || 'en';
