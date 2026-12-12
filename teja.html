@@ -13,6 +13,47 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css">
   <style>
+    /* Teja's Story — richer editorial motion and chapter-led storytelling */
+    .teja-hero-copy h1{font-size:clamp(3rem,7vw,5.6rem);line-height:.98;letter-spacing:-.055em;margin:14px 0 20px}
+    .teja-hero-copy h1 em{display:block;color:var(--terra);font-style:normal}
+    .teja-hero-copy .lead{font-size:clamp(1.02rem,1.6vw,1.2rem);max-width:570px;line-height:1.85}
+    .teja-portrait-card{transform:rotate(1.2deg);transition:transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .7s}
+    .teja-portrait-card:hover{transform:rotate(0) translateY(-7px);box-shadow:0 32px 75px rgba(76,52,39,.2)}
+    .teja-portrait img{transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+    .teja-portrait-card:hover img{transform:scale(1.045)}
+    .journey-film{position:relative;margin-top:36px;background:linear-gradient(135deg,#f7eadc,#edf0e9 58%,#f6eae5);border-width:8px}
+    .journey-film stick-scene{display:block;width:100%;height:300px}
+    .journey-film .journey-caption{background:rgba(255,253,249,.65);font-family:'Playfair Display',serif;font-size:1rem;color:var(--terra-dark);letter-spacing:.01em}
+    .teja-chapter-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin:26px auto 0;max-width:880px}
+    .teja-chapter-nav a{padding:8px 13px;border:1px solid var(--line);border-radius:999px;background:rgba(255,253,249,.8);font-size:.78rem;color:var(--muted);transition:all .25s}
+    .teja-chapter-nav a:hover{background:var(--terra);border-color:var(--terra);color:#fff;transform:translateY(-2px)}
+    .teja-film-intro{font-size:1rem;line-height:1.8}
+    #teja-animated-story{background:linear-gradient(180deg,rgba(234,211,204,.22),rgba(251,247,240,0) 75%)}
+    .teja-scene-grid{gap:22px}
+    .teja-scene-card{position:relative;padding:18px 18px 14px;transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}
+    .teja-scene-card:before{content:"";position:absolute;left:18px;right:18px;top:0;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,var(--terra),var(--gold),var(--sage));opacity:.75}
+    .teja-scene-card:hover{transform:translateY(-6px);box-shadow:0 22px 48px rgba(76,52,39,.12);border-color:rgba(185,111,89,.35)}
+    .teja-scene-card h3{font-family:'Playfair Display',serif;font-size:1.22rem;font-weight:500}
+    .teja-scene-card stick-scene{height:250px;min-height:220px;border-radius:13px;margin-top:8px;background:linear-gradient(180deg,rgba(255,253,249,.35),rgba(234,223,212,.2))}
+    .teja-scene-card .scene-hint{display:flex;align-items:center;gap:7px}
+    .teja-scene-card .scene-hint:before{content:"↻";font-size:1rem}
+    .teja-glance .grid{gap:16px}
+    .teja-glance .card{border:1px solid rgba(198,165,107,.22);min-height:170px}
+    .teja-glance .card .number{font-size:.68rem;letter-spacing:.14em;color:var(--terra)}
+    .teja-glance .card h3{font-family:'Playfair Display',serif;font-weight:500;font-size:1.35rem}
+    .teja-article{overflow:hidden}
+    .teja-article p{font-size:1.04rem}
+    .teja-article h2{font-family:'Playfair Display',serif;font-weight:500}
+    .teja-dreams .card{transition:transform .3s ease,box-shadow .3s ease}
+    .teja-dreams .card:hover{transform:translateY(-5px);box-shadow:0 22px 44px rgba(76,52,39,.11)}
+    .teja-dreams .card h3{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:500}
+    .teja-finale{max-width:900px;margin:0 auto;text-align:center;padding:clamp(34px,6vw,66px) 24px;border:1px solid rgba(198,165,107,.35);border-radius:30px;background:radial-gradient(circle at 50% 0,rgba(255,255,255,.9),rgba(246,234,229,.68) 55%,rgba(237,240,233,.7));box-shadow:0 20px 55px rgba(76,52,39,.07)}
+    .teja-finale .eyebrow{justify-content:center}
+    .teja-finale h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:500;line-height:1.15;margin:10px auto 15px;max-width:700px}
+    .teja-finale p{max-width:620px;margin:0 auto;color:var(--muted);line-height:1.85}
+    .teja-finale .heartline{display:block;margin-top:22px;color:var(--terra);font-size:1.4rem;letter-spacing:.35em}
+    @media(max-width:760px){.teja-hero-copy h1{font-size:clamp(2.8rem,14vw,4.2rem)}.journey-film stick-scene{height:240px}.teja-scene-card stick-scene{height:235px}.teja-chapter-nav{gap:7px}.teja-chapter-nav a{font-size:.72rem;padding:7px 10px}.teja-finale{border-radius:22px}}
+    @media(prefers-reduced-motion:reduce){.teja-portrait-card,.teja-portrait img,.teja-scene-card,.teja-dreams .card{transition:none!important}.teja-portrait-card:hover,.teja-scene-card:hover,.teja-dreams .card:hover{transform:none}}
     .teja-hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(22px,4vw,44px);align-items:center;text-align:left;margin-bottom:30px}
     .teja-hero-copy .eyebrow{justify-content:flex-start}.teja-hero-copy .eyebrow:before{display:none}
     .teja-hero-copy .lead{margin:0}.teja-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
@@ -90,8 +131,8 @@
       <div class="teja-hero-grid">
         <div class="teja-hero-copy">
           <div class="eyebrow">Where his journey began</div>
-          <h1>Teja's story.</h1>
-          <p class="lead">A journey from a small town in Andhra Pradesh to Melbourne — shaped by family, education, curiosity and the belief that there's always room to grow.</p>
+          <h1>Teja's story.<em>Still becoming.</em></h1>
+          <p class="lead">From the familiar lanes of Chimakurthy to a new life in Melbourne — a story of learning, taking chances, finding joy in the little things and keeping bigger dreams alive.</p>
           <div class="teja-badges">
             <span class="pill">Cricket • Playing &amp; watching</span>
             <span class="pill">Always planning the next trip</span>
@@ -106,25 +147,11 @@
         </div>
       </div>
       <figure class="journey-film" aria-label="An animated illustration of Teja's journey from Chimakurthy to Melbourne">
-        <svg viewBox="0 0 900 270" role="img" aria-labelledby="journeyTitle journeyDesc">
-          <title id="journeyTitle">Teja's journey</title>
-          <desc id="journeyDesc">An illustrated route connecting Chimakurthy, Ongole, Chennai and Melbourne, with a moving marker.</desc>
-          <rect width="900" height="270" fill="#f6f0e4"/>
-          <g class="journey-cloud" fill="#fffdf9" opacity=".9"><ellipse cx="120" cy="54" rx="34" ry="12"/><ellipse cx="145" cy="48" rx="23" ry="17"/><ellipse cx="165" cy="56" rx="30" ry="12"/></g>
-          <g fill="#e3e4cc"><path d="M0 175 Q130 105 260 175T520 175T780 175T1040 175V270H0Z"/></g>
-          <path class="journey-road" d="M95 174 C190 100 245 230 340 164 S500 112 575 166 S720 225 805 148"/>
-          <g fill="#fffdf9" stroke="#b96f59" stroke-width="3">
-            <circle cx="95" cy="174" r="13"/><circle cx="340" cy="164" r="13"/><circle cx="575" cy="166" r="13"/><circle cx="805" cy="148" r="13"/>
-          </g>
-          <g fill="#40352f" font-family="DM Sans, sans-serif" font-size="15" font-weight="600" text-anchor="middle">
-            <text x="95" y="210">Chimakurthy</text><text x="340" y="205">Ongole</text><text x="575" y="207">Chennai</text><text x="805" y="190">Melbourne</text>
-          </g>
-          <g class="journey-marker"><circle cx="95" cy="174" r="8" fill="#c6a56b" stroke="#fffdf9" stroke-width="3"/></g>
-          <g transform="translate(735 35)" fill="none" stroke="#5e6e54" stroke-width="3" stroke-linecap="round"><path d="M0 18L38 0L26 22L45 33L40 38L19 29L10 45L5 43L9 25Z"/></g>
-          <g fill="#b96f59" opacity=".85"><path d="M48 119l5 10 11 2-11 4-5 10-4-10-11-4 11-2z"/><path d="M680 90l4 8 9 2-9 3-4 9-4-9-9-3 9-2z"/></g>
-        </svg>
-        <figcaption class="journey-caption">Four places. Many lessons. One journey still unfolding.</figcaption>
+        <stick-scene scene="teja-journey" play="loop" style="display:block;width:100%;height:300px" label="Teja walking through the chapters of his journey"></stick-scene>        <figcaption class="journey-caption">A little hometown. A few brave leaps. A life still unfolding.</figcaption>
       </figure>
+      <nav class="teja-chapter-nav" aria-label="Jump to a chapter">
+        <a href="#teja-school-chapter">The roots</a><a href="#teja-college-chapter">The degree</a><a href="#teja-melbourne-chapter">Melbourne</a><a href="#teja-career-chapter">The work</a><a href="#teja-cricket-chapter">Cricket</a><a href="#teja-travel-chapter">Travel</a><a href="#teja-future-chapter">The future</a>
+      </nav>
     </div>
   </section>
 
@@ -136,31 +163,31 @@
         <p class="teja-film-intro">The story, told in the same hand-drawn stick-character style as Suma's animated scenes. Tap any scene to replay it.</p>
       </div>
       <div class="teja-scene-grid">
-        <article class="teja-scene-card soft-rose">
+        <article id="teja-school-chapter" class="teja-scene-card soft-rose">
           <h3>01 · The school years</h3><p>Chimakurthy to Ongole — the first steps.</p>
           <stick-scene scene="teja-school" play="view" style="width:100%;height:230px"></stick-scene><span class="scene-hint">Tap to replay</span>
         </article>
-        <article class="teja-scene-card soft-gold">
+        <article id="teja-college-chapter" class="teja-scene-card soft-gold">
           <h3>02 · Engineering in Chennai</h3><p>Saveetha Engineering College and a bigger world.</p>
           <stick-scene scene="teja-college" play="view" style="width:100%;height:230px"></stick-scene><span class="scene-hint">Tap to replay</span>
         </article>
-        <article class="teja-scene-card soft-sage">
+        <article id="teja-melbourne-chapter" class="teja-scene-card soft-sage">
           <h3>03 · A new chapter in Melbourne</h3><p>Deakin University, new beginnings and new perspectives.</p>
           <stick-scene scene="teja-melbourne" play="view" style="width:100%;height:230px"></stick-scene><span class="scene-hint">Tap to replay</span>
         </article>
-        <article class="teja-scene-card soft-rose">
+        <article id="teja-career-chapter" class="teja-scene-card soft-rose">
           <h3>04 · Building a career</h3><p>Technology, teamwork and leading engineering at CBA.</p>
           <stick-scene scene="teja-career" play="view" style="width:100%;height:230px"></stick-scene><span class="scene-hint">Tap to replay</span>
         </article>
-        <article class="teja-scene-card soft-gold">
+        <article id="teja-cricket-chapter" class="teja-scene-card soft-gold">
           <h3>05 · Cricket</h3><p>Watching the game and getting out there to play.</p>
           <stick-scene scene="teja-cricket" play="view" style="width:100%;height:230px"></stick-scene><span class="scene-hint">Tap to replay</span>
         </article>
-        <article class="teja-scene-card soft-sage">
+        <article id="teja-travel-chapter" class="teja-scene-card soft-sage">
           <h3>06 · Always exploring</h3><p>New places, different cultures and the next trip.</p>
           <stick-scene scene="teja-travel" play="view" style="width:100%;height:230px"></stick-scene><span class="scene-hint">Tap to replay</span>
         </article>
-        <article class="teja-scene-card soft-rose">
+        <article id="teja-future-chapter" class="teja-scene-card soft-rose">
           <h3>07 · What comes next</h3><p>Learning real estate and finding ways to help families.</p>
           <stick-scene scene="teja-future" play="view" style="width:100%;height:230px"></stick-scene><span class="scene-hint">Tap to replay</span>
         </article>
@@ -221,6 +248,16 @@
         <article class="card soft-rose"><span class="number">THE OPEN ROAD</span><h3>Always room for another trip.</h3><p>Exploring new places, experiencing different cultures and finding the little details that make each journey memorable.</p></article>
         <article class="card soft-gold"><span class="number">A FUTURE CHAPTER</span><h3>Learning the world of real estate.</h3><p>A side-hustle ambition to understand property, make thoughtful decisions and build something for the long term.</p></article>
         <article class="card soft-sage"><span class="number">WHAT MATTERS</span><h3>Making a difference where possible.</h3><p>Helping underprivileged people and families through practical support, opportunities and kindness.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="teja-finale">
+        <div class="eyebrow">The story goes on</div>
+        <h2>There's more to life than the milestones.</h2>
+        <p>It's the people who make the journey meaningful, the places that stay with us, the games that bring us together and the chances we get to make a difference. This is just one chapter of a much bigger story.</p>
+        <span class="heartline">✦ &nbsp; ♡ &nbsp; ✦</span>
       </div>
     </div>
   </section>
