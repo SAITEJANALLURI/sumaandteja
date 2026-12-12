@@ -113,9 +113,9 @@
         finish(g,T,83,-150);
       }
       const walkPose=legs(pose,gait.ph,gait.amp,{arms:true,stride:gait.stride});
-      const J=fig(g,walkPose,x,0,Object.assign({wave:S.wave,wt:S.wt},TEJ));
       if(T<0) { const wv=E.soft(pulse(t,5.8,2,1.8)); if(wv>.05) bubble(g,x,-155,'hello!',wv*.7,{tail:0,size:8}); }
-      if(T>5.5) { const end=mix(pose,WAVE,E.back(seg(T,5.5,6.15)));fig(g,legs(breathe(end,t),0,0),x,0,Object.assign({wave:S.wave,wt:S.wt},TEJ)); }
+      const finalPose=T>5.5?mix(pose,WAVE,E.back(seg(T,5.5,6.15))):pose;
+      fig(g,legs(breathe(finalPose,t),gait.ph,gait.amp,{arms:true,stride:gait.stride}),x,0,Object.assign({wave:S.wave,wt:S.wt},TEJ));
       KIT.tag(g,x,'Teja',subtitle,TEJ.ink);
     }};
   }
