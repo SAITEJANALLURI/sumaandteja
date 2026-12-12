@@ -105,6 +105,7 @@ const translations = {
     "duo.suma.name": "సుమ",
     "nav.home": "హోమ్",
     "nav.story": "మా కథ",
+    "nav.teja": "తేజ కథ",
     "nav.families": "మా కుటుంబాలు",
     "nav.things": "చిన్న విషయాలు",
     "nav.places": "ప్రదేశాలు",
