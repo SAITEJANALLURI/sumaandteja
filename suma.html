@@ -413,11 +413,11 @@
   <div class="nav-wrap">
     <a class="brand" href="index.html" data-i18n="brand">A little <span>something</span> ♡</a>
     <div class="header-controls">
-      <button id="langToggle" class="lang-toggle" type="button" aria-label="Switch language">
-        <span class="lang-opt active" data-lang="en">EN</span>
-        <span class="lang-opt" data-lang="te">తెలుగు</span>
-        <span class="lang-opt" data-lang="ta">தமிழ்</span>
-      </button>
+      <div id="langToggle" class="lang-toggle" role="group" aria-label="Choose language">
+        <button class="lang-opt" type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button class="lang-opt" type="button" data-lang="te" aria-pressed="false">తెలుగు</button>
+        <button class="lang-opt" type="button" data-lang="ta" aria-pressed="false">தமிழ்</button>
+      </div>
       <button class="menu-toggle" type="button" aria-label="Toggle navigation" data-i18n="nav.menu">Menu</button>
     </div>
     <nav class="nav">
